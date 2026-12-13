@@ -55,3 +55,7 @@ screenshots can inform future refinements.
 ## 13 December 2026 — Professional experience refinement
 
 Independent Software Consulting is an ongoing practice, separate from the dated employment and freelance history. Expanded role descriptions, scope and technical contributions; added professional registration, education and a direct consulting contact action. Source profile, templates and generated pages are maintained together.
+
+## Release quality refinement
+
+Added Kirtipur pilot and market-data limitations links, mobile menu constraints, touch targets, focus and anchor improvements, updated social preview generator, static accessibility and asset budget gates, and an optional browser regression script. Static checks do not establish WCAG conformance, a Lighthouse score, indexing or a security certification. Generated cinematic assets must be labeled as concept illustrations, not screenshots.

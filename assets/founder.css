@@ -27,3 +27,13 @@
 .practice-card{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;border:1px solid #bdcfc2;background:#e8efe6;padding:30px;margin-top:25px;border-radius:10px;scroll-margin-top:100px}.practice-card h3,.home-practice h3{margin:8px 0}.practice-card .practice-scope{font-weight:600;color:#265d4b;margin:0 0 10px}.practice-card .founder-btn{margin-top:18px}.practice-focus{border-left:1px solid #c2d2c5;padding-left:26px;align-self:center}.practice-focus ul{gap:12px}.career-credentials{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.career-credentials>div{border:1px solid var(--line);border-radius:8px;background:#fff;padding:22px}.career-credentials h3{font-size:22px;margin:8px 0}.home-practice{display:flex;align-items:center;justify-content:space-between;gap:25px;background:#e8efe6;border:1px solid #c5d4c7;border-radius:8px;margin-top:24px;padding:22px}.home-practice .founder-btn{flex:none}
 @media(max-width:700px){.career-role,.practice-card,.career-credentials{grid-template-columns:1fr;gap:12px}.career-role{padding:20px 0}.career-meta{gap:4px}.practice-card{padding:20px}.practice-focus{border-left:0;border-top:1px solid #c2d2c5;padding:18px 0 0}.home-practice{display:block;padding:18px}.home-practice .founder-btn{margin-top:14px}.career-heading>span{font-size:10px}.career-detail li{font-size:13px}}
 @media print{.practice-card,.career-role,.career-credentials>div{break-inside:avoid}.practice-card .founder-btn,.home-practice .founder-btn{display:none}}
+
+/* Release refinement: focus, touch targets and anchor positioning. */
+html:has(.founder-page){scroll-padding-top:92px}.founder-page .practice-card{scroll-margin-top:10px}
+.founder-page .venture-links{margin-top:auto}.founder-page .venture-links .venture-link{margin-top:0;min-height:44px;padding-block:10px}
+.founder-page .venture-modules a,.founder-page .venture-link,.founder-page .founder-btn{min-height:44px}
+.founder-page .venture-modules small{color:#4f6256}.founder-page .editorial-overlay small{color:#fff}.founder-page .editorial-origin{background:#183329e8;width:fit-content;max-width:calc(100% - 30px);padding:3px 6px;border-radius:2px}
+.founder-page .site-nav .route-link:focus-visible,.founder-page .site-nav .nav-contact:focus-visible{outline-offset:3px}
+.founder-page .founder-note{font-size:12px}
+@media(max-width:600px){html:has(.founder-page){scroll-padding-top:82px}.founder-page .site-nav.is-open{max-height:calc(100dvh - 70px);overflow:auto}.founder-page .site-nav .route-link{min-height:44px}}
+@media(forced-colors:active){.founder-btn,.venture-stage,.venture-card,.engineering-card,.practice-card{border:1px solid CanvasText}.founder-page a:focus-visible,.founder-page button:focus-visible{outline:2px solid Highlight}}

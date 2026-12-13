@@ -31,7 +31,7 @@ function New-PreviewCard($filename, $backgroundColor, $accentColor, $label, $fir
     $smallFont.Dispose(); $labelFont.Dispose(); $largeFont.Dispose(); $italicFont.Dispose()
   }
 }
-New-PreviewCard 'social-card.png' '#f6f5f0' '#254bd8' 'ENGINEER. BUILDER. CURIOUS HUMAN.' 'Sangam' 'Baral.' 'ONE PERSON. TWO PERSPECTIVES.'
-New-PreviewCard 'professional-social.png' '#f6f5f0' '#254bd8' 'THE PROFESSIONAL SIDE / SOFTWARE & PRODUCT ENGINEERING' 'Good ideas.' 'Built properly.' 'SOFTWARE / SYSTEMS / PRODUCT'
+New-PreviewCard 'social-card.png' '#f6f5ef' '#226b5b' 'SOFTWARE & PRODUCT ENGINEER / FOUNDER OF URJAOS' 'Sangam' 'Baral.' 'ENGINEERING WITH PURPOSE / KATHMANDU, NEPAL'
+New-PreviewCard 'professional-social.png' '#f6f5ef' '#226b5b' 'SANGAM BARAL / PROFESSIONAL PROFILE' 'Engineer.' 'Product builder.' 'ARCHITECTURE / ENGINEERING / PRODUCT OWNERSHIP'
 New-PreviewCard 'personal-social.png' '#f4eee5' '#a24b31' 'THE PERSONAL SIDE / CURIOUS, BY NATURE' 'Curious,' 'by nature.' 'TRAVEL / GAMES / AI / NATURE'
 Write-Output 'Built three 1200 x 630 social previews.'

@@ -132,3 +132,27 @@ assert 'id="consulting"' in professional and 'Independent practice / Ongoing' in
 assert 'Sep 2025 — Mar 2026' not in professional
 assert professional.count('class="career-role"') == len(profile['experience'])
 print('PASS: independent consulting is separate from the employment chronology.')
+
+# Release gates: static accessibility, image dimensions, resource budgets and safe links.
+from struct import unpack
+for file in paths:
+    source = file.read_text(encoding='utf-8')
+    assert '<html lang="en">' in source and '<main id="main">' in source
+    assert 'class="skip-link" href="#main"' in source
+    assert 'aria-controls="site-navigation"' in source and 'id="site-navigation"' in source
+    assert not re.search(r'(?:href|src)="(?:javascript:|http://)', source, re.I)
+    assert not re.search(r'\son(?:click|load|error)\s*=', source, re.I)
+    for script in re.findall(r'<script\b[^>]*>', source):
+        assert 'application/ld+json' in script or 'src="/assets/' in script
+    assert len(source.encode('utf-8')) <= 80_000, f'HTML size budget exceeded: {file}'
+for name in ('social-card.png', 'professional-social.png', 'personal-social.png'):
+    data = (ROOT / 'assets' / name).read_bytes()
+    assert data[:8] == b'\x89PNG\r\n\x1a\n' and unpack('>II', data[16:24]) == (1200,630)
+for asset in (ROOT / 'assets').iterdir():
+    if asset.is_file():
+        assert asset.stat().st_size <= 350_000, f'Asset budget exceeded: {asset}'
+for file in (ROOT / 'index.html', ROOT / 'professional/index.html'):
+    source = file.read_text(encoding='utf-8')
+    assert 'https://janata.urjaos.com/kirtipur/' in source
+    assert 'https://stock.urjaos.com/#trust' in source
+print('PASS: static accessibility landmarks, safe links, social card dimensions and asset budgets.')
