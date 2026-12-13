@@ -184,10 +184,10 @@ def build():
     for index, item in enumerate(PROFILE['experience']):
         experience.append(f'''<article class="experience-item"><span class="mono">{esc(item['period'])}</span><details{' open' if index == 0 else ''}><summary><div><h3>{esc(item['role'])}</h3><p class="company">{esc(item['company'])} · {esc(item['location'])}</p></div></summary><p>{esc(item['description'])}</p></details></article>''')
     template = (ROOT / 'templates/professional.html').read_text(encoding='utf-8')
-    professional = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer', 'Good ideas. Built properly. Explore Sangam Baral’s engineering experience, selected software projects and work in automation, business products and AI.', '/professional/', 'professional-social.png'), 'HEADER': header('professional'), 'FOOTER': footer('professional'), 'FEATURED': '\n'.join(featured), 'MORE': '\n'.join(more), 'EXPERIENCE': '\n'.join(experience)})
+    professional = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer', 'Explore Sangam Baral’s professional experience in software architecture, energy automation, product engineering, AI and independent ventures.', '/professional/', 'professional-social.png'), 'HEADER': header('professional'), 'FOOTER': footer('professional'), 'FEATURED': '\n'.join(featured), 'MORE': '\n'.join(more), 'EXPERIENCE': '\n'.join(experience)})
     (ROOT / 'professional/index.html').write_text(professional, encoding='utf-8')
     template = (ROOT / 'templates/overview.html').read_text(encoding='utf-8')
-    overview = render(template, {'HEAD': head('Sangam Baral — Engineer, Builder & Curious Human', 'Meet Sangam Baral, a software and product engineer from Nepal. Explore his professional work and his personal interests in travel, gaming, AI and nature filmmaking.'), 'HEADER': header('overview'), 'FOOTER': footer('overview')})
+    overview = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer | Founder of UrjaOS', 'Sangam Baral, Software & Product Engineer and founder of UrjaOS, based in Kathmandu, Nepal. Explore energy engineering, JanataOS, UrjaOS Stock and selected professional work.'), 'HEADER': header('overview'), 'FOOTER': footer('overview')})
     (ROOT / 'index.html').write_text(overview, encoding='utf-8')
     template = (ROOT / 'templates/personal.html').read_text(encoding='utf-8')
     personal = render(template, {'HEAD': head('Sangam Baral — Curious, by Nature', 'The personal side of Sangam Baral: travel, video games, exploring AI and technology, and capturing the natural world through a lens.', '/personal/', 'personal-social.png'), 'HEADER': header('personal'), 'FOOTER': footer('personal')})
@@ -201,7 +201,7 @@ def build():
         values.update({'HEAD': head(f'{p["name"]} — Sangam Baral', p['summary'], f'/projects/{p["id"]}.html'), 'HEADER': header(), 'FOOTER': footer(), 'ID': p['id'], 'NAME': esc(p['name']), 'CATEGORY': esc(p['category']), 'STATUS': esc(p['status']), 'STACK': ' / '.join(esc(t) for t in p['stack']), 'SOURCE_ACTION': source_action, 'ILLUSTRATION_ALT': esc(f'Original concept illustration for {p["name"]}; no real customer or internal records.'), 'DETAILS': ''.join(f'<li>{esc(t)}</li>' for t in s['details']), 'NEXT_ID': next_project['id'], 'NEXT_NAME': esc(next_project['name'])})
         (ROOT / f'projects/{p["id"]}.html').write_text(render(template, values), encoding='utf-8')
     urls = [BASE + '/', BASE + '/professional/', BASE + '/personal/'] + [f'{BASE}/projects/{p["id"]}.html' for p in PROJECTS]
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>2026-11-15</lastmod></url>' for url in urls) + '\n</urlset>\n'
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>2026-12-13</lastmod></url>' for url in urls) + '\n</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
     print(f'Built overview, professional and personal routes, {len(PROJECTS)} project pages and sitemap.')
 

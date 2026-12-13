@@ -42,3 +42,7 @@ activity or treat planned capabilities as released features.
 Public GitHub metadata can inform future editorial updates, but project summaries
 remain curated. Add a public demo or resume action only when its destination has
 been verified. Review current employment and project statuses when updating content.
+
+## Founder portfolio update — 13 December 2026
+
+The homepage and professional route now feature the UrjaOS ecosystem, a smaller selection of engineering work, and the existing career timeline. Older project URLs are retained for backwards compatibility, but are not promoted in the new navigation. The Atlas and solar preview assets are copied from the owner's UrjaOS design materials; they are labeled as development previews and not live or operational data. UrjaOS Stock is explicitly early-stage. The new scoped stylesheet is `assets/founder.css`. The existing personal route and custom domain remain unchanged.
