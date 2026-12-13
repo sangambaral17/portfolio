@@ -63,3 +63,7 @@ Added Kirtipur pilot and market-data limitations links, mobile menu constraints,
 ## 13 December 2026 — Final performance refinement
 
 The preceding release passed all responsive browser checks (320, 390, 768 and 1440 px) and Lighthouse accessibility, best practices and SEO scored 100 across overview, professional and personal routes. Measured performance was 82, 92 and 90 respectively. Stylesheets are now deterministically bundled by the static build to reduce separate render-blocking requests, preserving their original cascade; the above-the-fold landscape is preloaded on overview and personal routes. Scores for this subsequent optimization require a fresh CI audit. The four AI vision illustrations and updated social cards are available in the separate visual package but not yet in the repository. Search Console access has not been verified.
+
+## Personal world — 13 December 2026
+
+Redesigned the personal route with a four-world navigation, responsive editorial grid, interactive idea cards, clear AI visual provenance, and reduced-motion support. Professional routes are unchanged. Optimized cinematic assets can be added without breaking the public site during transfer.

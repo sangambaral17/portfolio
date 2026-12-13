@@ -156,3 +156,13 @@ for file in (ROOT / 'index.html', ROOT / 'professional/index.html'):
     assert 'https://janata.urjaos.com/kirtipur/' in source
     assert 'https://stock.urjaos.com/#trust' in source
 print('PASS: static accessibility landmarks, safe links, social card dimensions and asset budgets.')
+
+# Personal worlds: all four sections and progressively enhanced play controls.
+personal = (ROOT / 'personal/index.html').read_text(encoding='utf-8')
+for name in ('travel', 'gaming', 'ai', 'film'):
+    assert f'id="{name}"' in personal and f'data-life-next="{name}"' in personal
+    if (ROOT / f'assets/personal-{name}.webp').is_file():
+        assert f'/assets/personal-{name}.webp' in personal
+assert personal.count('class="life-card ') == 4
+assert 'AI-created or illustrative' in personal
+print('PASS: four personal worlds, image availability and interactive controls.')

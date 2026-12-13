@@ -31,3 +31,7 @@ real destination and not the user's own photography.
 - `assets/urjaos-solar-preview.webp`: early simulation preview.
 
 No preview is represented as a live grid feed, approved design or deployed production functionality. The landscape is a labeled AI-generated image, not personal photography.
+
+## Personal world visual release
+
+Five original AI-generated images: a creative mountain studio hero and four themed illustrations for travel, gaming, emerging technology and filmmaking. The optional optimized WebP names are `personal-hero.webp`, `personal-travel.webp`, `personal-gaming.webp`, `personal-ai.webp` and `personal-film.webp`. Generated pages select these assets only when present; otherwise they retain the published landscape and original illustrations. No image depicts the owner's actual home, gear or travel history.

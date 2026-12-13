@@ -30,6 +30,16 @@ try:
                     assert menu.get_attribute('aria-expanded') == 'true'
                     page.keyboard.press('Escape')
                     assert menu.get_attribute('aria-expanded') == 'false'
+                if path == '/personal/':
+                    for key in ('travel', 'gaming', 'ai', 'film'):
+                        card = page.locator('#' + key)
+                        card.locator('summary').click()
+                        prompt = card.locator('.life-prompt')
+                        before = prompt.inner_text()
+                        card.locator('[data-life-next]').click()
+                        assert prompt.inner_text() != before, (width,key,'idea did not change')
+                        card.locator('summary').click()
+                    assert not errors, errors
                 if path == '/professional/':
                     assert page.locator('#consulting').count() == 1
                     assert page.locator('.career-role').count() == 4
