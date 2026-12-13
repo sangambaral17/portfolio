@@ -46,3 +46,7 @@ been verified. Review current employment and project statuses when updating cont
 ## Founder portfolio update — 13 December 2026
 
 The homepage and professional route now feature the UrjaOS ecosystem, a smaller selection of engineering work, and the existing career timeline. Older project URLs are retained for backwards compatibility, but are not promoted in the new navigation. The Atlas and solar preview assets are copied from the owner's UrjaOS design materials; they are labeled as development previews and not live or operational data. UrjaOS Stock is explicitly early-stage. The new scoped stylesheet is `assets/founder.css`. The existing personal route and custom domain remain unchanged.
+
+## Founder portfolio refinement — 13 December 2026
+
+Shared sections: `templates/ventures.html` and `templates/engineering.html`. Verified public venture and module destinations; product maturity is distinct from public availability. Authentic UrjaOS brand and development previews are used with scope labels.

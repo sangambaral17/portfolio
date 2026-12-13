@@ -22,3 +22,12 @@ Color palette: pine green, warm umber, soft ivory sky, quiet copper highlights.
 No people, no buildings, no camera equipment, no words, no watermarks, no logos.
 This is a fictional AI-created visual study, not a photograph of an identifiable
 real destination and not the user's own photography.
+
+## UrjaOS visual assets — 13 December 2026
+
+- `assets/urjaos-wordmark.svg`: unchanged original UrjaOS wordmark from `apps/web/public/brand/wordmark.svg` in UrjaOS/UrjaOS.
+- `assets/urjaos-plant-preview.jpg`: design preview from `docs/vision/plant.jpg`, illustrative annual generation assumptions.
+- `assets/urjaos-atlas-preview.jpg`: historical transmission design preview.
+- `assets/urjaos-solar-preview.webp`: early simulation preview.
+
+No preview is represented as a live grid feed, approved design or deployed production functionality. The landscape is a labeled AI-generated image, not personal photography.

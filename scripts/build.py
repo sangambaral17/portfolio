@@ -170,6 +170,8 @@ def build():
     (ROOT / 'assets/system.svg').write_text(make_system(), encoding='utf-8')
     make_covers()
     (ROOT / 'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#18211e"/><text x="8" y="43" fill="#f6f5f0" font-family="Arial,sans-serif" font-size="34" font-weight="bold" letter-spacing="-4">SB</text><circle cx="54" cy="10" r="7" fill="#6282ef"/></svg>', encoding='utf-8')
+    ventures = (ROOT / 'templates/ventures.html').read_text(encoding='utf-8')
+    engineering = (ROOT / 'templates/engineering.html').read_text(encoding='utf-8')
     featured = []
     more = []
     for index, p in enumerate(PROJECTS):
@@ -184,10 +186,10 @@ def build():
     for index, item in enumerate(PROFILE['experience']):
         experience.append(f'''<article class="experience-item"><span class="mono">{esc(item['period'])}</span><details{' open' if index == 0 else ''}><summary><div><h3>{esc(item['role'])}</h3><p class="company">{esc(item['company'])} · {esc(item['location'])}</p></div></summary><p>{esc(item['description'])}</p></details></article>''')
     template = (ROOT / 'templates/professional.html').read_text(encoding='utf-8')
-    professional = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer', 'Explore Sangam Baral’s professional experience in software architecture, energy automation, product engineering, AI and independent ventures.', '/professional/', 'professional-social.png'), 'HEADER': header('professional'), 'FOOTER': footer('professional'), 'FEATURED': '\n'.join(featured), 'MORE': '\n'.join(more), 'EXPERIENCE': '\n'.join(experience)})
+    professional = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer', 'Explore Sangam Baral’s professional experience in software architecture, energy automation, product engineering, AI and independent ventures.', '/professional/', 'professional-social.png'), 'HEADER': header('professional'), 'FOOTER': footer('professional'), 'VENTURES': ventures, 'ENGINEERING': engineering, 'FEATURED': '\n'.join(featured), 'MORE': '\n'.join(more), 'EXPERIENCE': '\n'.join(experience)})
     (ROOT / 'professional/index.html').write_text(professional, encoding='utf-8')
     template = (ROOT / 'templates/overview.html').read_text(encoding='utf-8')
-    overview = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer | Founder of UrjaOS', 'Sangam Baral, Software & Product Engineer and founder of UrjaOS, based in Kathmandu, Nepal. Explore energy engineering, JanataOS, UrjaOS Stock and selected professional work.'), 'HEADER': header('overview'), 'FOOTER': footer('overview')})
+    overview = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer | Founder of UrjaOS', 'Sangam Baral, Software & Product Engineer and founder of UrjaOS, based in Kathmandu, Nepal. Explore energy engineering, JanataOS, UrjaOS Stock and selected professional work.'), 'HEADER': header('overview'), 'FOOTER': footer('overview'), 'VENTURES': ventures, 'ENGINEERING': engineering})
     (ROOT / 'index.html').write_text(overview, encoding='utf-8')
     template = (ROOT / 'templates/personal.html').read_text(encoding='utf-8')
     personal = render(template, {'HEAD': head('Sangam Baral — Curious, by Nature', 'The personal side of Sangam Baral: travel, video games, exploring AI and technology, and capturing the natural world through a lens.', '/personal/', 'personal-social.png'), 'HEADER': header('personal'), 'FOOTER': footer('personal')})
