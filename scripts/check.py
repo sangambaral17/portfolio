@@ -166,3 +166,7 @@ for name in ('travel', 'gaming', 'ai', 'film'):
 assert personal.count('class="life-card ') == 4
 assert 'AI-created or illustrative' in personal
 print('PASS: four personal worlds, image availability and interactive controls.')
+
+assert 'id="discovery-pick"' in personal and 'id="discovery-result"' in personal
+assert 'Life Outside the Code' in personal
+print('PASS: discovery deck controls and synchronized personal-page title.')

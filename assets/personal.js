@@ -22,6 +22,34 @@
     "Slow reveal — frame a foreground detail and gently reveal the landscape behind it."
   ]
 };
+  const worlds = {travel:'Travel & exploration',gaming:'Gaming & immersive worlds',ai:'AI & emerging technology',film:'Nature & filmmaking'};
+  const pool = Object.entries(ideas).flatMap(([key, values]) => values.map(idea => ({key, idea})));
+  const pick = document.getElementById('discovery-pick');
+  const result = document.getElementById('discovery-result');
+  const open = document.getElementById('discovery-open');
+  let bag = [];
+  function nextDiscovery() {
+    if (!bag.length) {
+      bag = pool.slice();
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+    }
+    const item = bag.pop();
+    result.textContent = worlds[item.key] + ' — ' + item.idea;
+    open.href = '#' + item.key;
+    open.hidden = false;
+  }
+  if (pick && result && open) {
+    pick.closest('.life-discovery').classList.add('life-ready');
+    pick.addEventListener('click', nextDiscovery);
+    open.addEventListener('click', () => {
+      const card = document.getElementById(open.hash.slice(1));
+      if (!card) return;
+      card.querySelector('details').open = true;
+    });
+  }
   document.querySelectorAll('[data-life-next]').forEach(button => {
     const key = button.dataset.lifeNext;
     const target = button.closest('.life-play').querySelector('.life-prompt');

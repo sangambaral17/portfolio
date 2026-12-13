@@ -67,3 +67,7 @@ The preceding release passed all responsive browser checks (320, 390, 768 and 14
 ## Personal world — 13 December 2026
 
 Redesigned the personal route with a four-world navigation, responsive editorial grid, interactive idea cards, clear AI visual provenance, and reduced-motion support. Professional routes are unchanged. Optimized cinematic assets can be added without breaking the public site during transfer.
+
+## Personal discovery refinement
+
+Added a no-repeat twelve-idea discovery deck across the four personal worlds, with a direct link that opens the relevant activity. No tracking or storage. The page title now matches its visible heading. Browser checks exercise the complete deck at all four viewports. The five generated WebP visuals are still available in the separate visual update, pending repository binary upload; the current fallback visuals remain functional.

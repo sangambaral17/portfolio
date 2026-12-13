@@ -31,6 +31,16 @@ try:
                     page.keyboard.press('Escape')
                     assert menu.get_attribute('aria-expanded') == 'false'
                 if path == '/personal/':
+                    seen = set()
+                    for _ in range(12):
+                        page.locator('#discovery-pick').click()
+                        seen.add(page.locator('#discovery-result').inner_text())
+                    assert len(seen) == 12, (width, 'discovery repeated before deck exhausted')
+                    target = page.locator('#discovery-open').get_attribute('href')
+                    assert target in ('#travel', '#gaming', '#ai', '#film')
+                    page.locator('#discovery-open').click()
+                    assert page.locator(target + ' details').get_attribute('open') is not None
+                    page.locator(target + ' summary').click()
                     for key in ('travel', 'gaming', 'ai', 'film'):
                         card = page.locator('#' + key)
                         card.locator('summary').click()
