@@ -51,3 +51,7 @@ notes are excluded from Git.
 This is focused browser/source validation, not a full assistive-technology audit
 or a field Core Web Vitals assessment. Real device review and approved product
 screenshots can inform future refinements.
+
+## 13 December 2026 — Professional experience refinement
+
+Independent Software Consulting is an ongoing practice, separate from the dated employment and freelance history. Expanded role descriptions, scope and technical contributions; added professional registration, education and a direct consulting contact action. Source profile, templates and generated pages are maintained together.

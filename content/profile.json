@@ -6,11 +6,74 @@
   "github": "https://github.com/sangambaral17",
   "linkedin": "https://www.linkedin.com/in/sangambaral17/",
   "experience": [
-    {"period": "Apr 2026 — Present", "role": "Software & Product Engineer", "company": "ShadowFlux Technology", "location": "Kathmandu, Nepal", "description": "Building automation software for hydropower and solar operations, with contributions to early datacenter systems. Working across requirements, product decisions and engineering delivery."},
-    {"period": "Apr 2026 — Present", "role": "Freelance AI Engineer", "company": "Narrative Ads", "location": "Remote", "description": "Translating creative briefs into AI-assisted imagery, storyboards and short-form video through prompt development and iterative production."},
-    {"period": "Sep 2025 — Mar 2026", "role": "Independent Software Consultant", "company": "Business software & ERP", "location": "Nepal & international clients", "description": "Designing and developing inventory, billing and business-management software, from data models through desktop and web interfaces."},
-    {"period": "Nov 2022 — Sep 2025", "role": "Senior Associate Software Engineer", "company": "Light & Wonder", "location": "Bengaluru, India", "description": "C#/.NET game-server engineering, Unity interface components and SQL optimization. Promoted from Associate; contributed to design reviews, mentoring and Agile delivery."},
-    {"period": "Jan 2022 — Apr 2022", "role": "Software Engineer Intern", "company": "Engineering internship", "location": "Remote", "description": "Front-end implementation and UI/UX work using HTML, CSS and JavaScript in a collaborative Git workflow."}
+    {
+      "period": "Apr 2026 — Present",
+      "role": "Software & Product Engineer",
+      "company": "ShadowFlux Technology",
+      "location": "Kathmandu, Nepal",
+      "description": "Engineering automation software for hydropower and solar PV plant operations, with early-stage datacenter automation work. Combining hands-on engineering with product ownership across the delivery lifecycle.",
+      "focus": [
+        "Energy operations automation",
+        "Requirements, architecture and implementation",
+        "Product ownership and engineering delivery"
+      ]
+    },
+    {
+      "period": "Apr 2026 — Present",
+      "role": "Freelance AI Engineer",
+      "company": "Narrative Ads",
+      "location": "Remote",
+      "description": "Developing AI-assisted creative workflows for advertising production, combining prompt engineering, visual experimentation and iterative delivery.",
+      "focus": [
+        "Creative AI and prompt engineering",
+        "Image, storyboard and short-form video workflows",
+        "Brief interpretation and iterative quality review"
+      ]
+    },
+    {
+      "period": "Nov 2022 — Sep 2025",
+      "role": "Senior Associate Software Engineer",
+      "company": "Light & Wonder",
+      "location": "Bengaluru, India",
+      "description": "Developed production game-server systems using C# and .NET at a Fortune 500 gaming technology company. Contributed to Unity UI components, SQL optimization, design reviews and team delivery; promoted from Associate to Senior Associate.",
+      "focus": [
+        "C#/.NET backend and game-server engineering",
+        "Unity UI and SQL performance optimization",
+        "Agile/Scrum delivery and junior-engineer mentorship"
+      ]
+    },
+    {
+      "period": "Jan 2022 — Apr 2022",
+      "role": "Software Engineer Intern",
+      "company": "Engineering internship",
+      "location": "Remote",
+      "description": "Contributed to front-end implementation and UI/UX work in a collaborative Git-based engineering environment.",
+      "focus": [
+        "HTML, CSS and JavaScript",
+        "Interface development and collaborative version control"
+      ]
+    }
   ],
-  "education": {"degree": "B.E. in Information Science Engineering", "school": "Cambridge Institute of Technology · VTU", "period": "2018 — 2022", "location": "Bengaluru, India"}
+  "education": {
+    "degree": "B.E. in Information Science Engineering",
+    "school": "Cambridge Institute of Technology · VTU",
+    "period": "2018 — 2022",
+    "location": "Bengaluru, India"
+  },
+  "independentPractice": {
+    "role": "Independent Software Consultant",
+    "status": "Ongoing independent practice",
+    "scope": "Nepal & international clients",
+    "description": "Helping organizations translate operational problems into practical software. My independent practice complements my professional roles and focuses on system design, product development and business-process improvement.",
+    "focus": [
+      "Enterprise software & ERP",
+      "Inventory, billing & operational workflows",
+      "System architecture & full-stack development",
+      "Automation, AI integration & product advisory"
+    ]
+  },
+  "credentials": [
+    "B.E. · Information Science Engineering",
+    "Nepal Engineering Council registered engineer"
+  ]
 }

@@ -122,3 +122,13 @@ assert (ROOT / 'assets/social-card.png').read_bytes()[:8] == b'\x89PNG\r\n\x1a\n
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f'PASS: {len(paths)} pages, {local_refs} local references, 7 curated stories, image/SVG metadata and private-project link boundaries.')
+
+# Consulting remains an ongoing practice, not a dated role.
+profile = json.loads((ROOT / 'content/profile.json').read_text(encoding='utf-8'))
+assert 'period' not in profile['independentPractice']
+assert all(item['role'] != 'Independent Software Consultant' for item in profile['experience'])
+professional = (ROOT / 'professional/index.html').read_text(encoding='utf-8')
+assert 'id="consulting"' in professional and 'Independent practice / Ongoing' in professional
+assert 'Sep 2025 — Mar 2026' not in professional
+assert professional.count('class="career-role"') == len(profile['experience'])
+print('PASS: independent consulting is separate from the employment chronology.')
