@@ -59,3 +59,7 @@ Independent Software Consulting is an ongoing practice, separate from the dated 
 ## Release quality refinement
 
 Added Kirtipur pilot and market-data limitations links, mobile menu constraints, touch targets, focus and anchor improvements, updated social preview generator, static accessibility and asset budget gates, and an optional browser regression script. Static checks do not establish WCAG conformance, a Lighthouse score, indexing or a security certification. Generated cinematic assets must be labeled as concept illustrations, not screenshots.
+
+## 13 December 2026 — Final performance refinement
+
+The preceding release passed all responsive browser checks (320, 390, 768 and 1440 px) and Lighthouse accessibility, best practices and SEO scored 100 across overview, professional and personal routes. Measured performance was 82, 92 and 90 respectively. Stylesheets are now deterministically bundled by the static build to reduce separate render-blocking requests, preserving their original cascade; the above-the-fold landscape is preloaded on overview and personal routes. Scores for this subsequent optimization require a fresh CI audit. The four AI vision illustrations and updated social cards are available in the separate visual package but not yet in the repository. Search Console access has not been verified.

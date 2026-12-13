@@ -37,6 +37,8 @@ def footer(mode='professional'):
 def head(title, description, path='/', social_image='social-card.png'):
     structured = {'@context': 'https://schema.org', '@type': 'Person', 'name': PROFILE['name'], 'jobTitle': PROFILE['role'], 'url': BASE + '/', 'sameAs': [PROFILE['linkedin'], PROFILE['github']]}
     theme = '#f4eee5' if path == '/personal/' else '#f6f5f0'
+    stylesheet = 'founder-bundle.css' if path in ('/', '/professional/') else 'site-bundle.css'
+    hero_preload = '<link rel="preload" as="image" href="/assets/personal-landscape.jpg" fetchpriority="high">' if path in ('/', '/personal/') else ''
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
@@ -48,8 +50,8 @@ def head(title, description, path='/', social_image='social-card.png'):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="/assets/styles.css?v={ASSET_VERSION}">
-<link rel="stylesheet" href="/assets/worlds.css?v={ASSET_VERSION}">
+{hero_preload}
+<link rel="stylesheet" href="/assets/{stylesheet}?v=20261213-5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sangam Baral">
 <meta property="og:title" content="{esc(title)}">
@@ -169,6 +171,9 @@ def build():
     (ROOT / 'personal').mkdir(exist_ok=True)
     (ROOT / 'assets/system.svg').write_text(make_system(), encoding='utf-8')
     make_covers()
+    shared_css = (ROOT / 'assets/styles.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'assets/worlds.css').read_text(encoding='utf-8') + '\n'
+    (ROOT / 'assets/site-bundle.css').write_text(shared_css, encoding='utf-8')
+    (ROOT / 'assets/founder-bundle.css').write_text(shared_css + (ROOT / 'assets/founder.css').read_text(encoding='utf-8') + '\n', encoding='utf-8')
     (ROOT / 'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#18211e"/><text x="8" y="43" fill="#f6f5f0" font-family="Arial,sans-serif" font-size="34" font-weight="bold" letter-spacing="-4">SB</text><circle cx="54" cy="10" r="7" fill="#6282ef"/></svg>', encoding='utf-8')
     ventures = (ROOT / 'templates/ventures.html').read_text(encoding='utf-8')
     engineering = (ROOT / 'templates/engineering.html').read_text(encoding='utf-8')
