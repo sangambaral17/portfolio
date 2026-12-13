@@ -20,8 +20,8 @@ LINKEDIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 
 
 def header(mode='professional'):
-    routes = [('/', 'Overview', 'overview'), ('/professional/', 'Professional', 'professional'), ('/personal/', 'Personal', 'personal')]
-    route_links = ''.join(f'<a class="route-link" href="{url}"' + (' aria-current="page"' if mode == key else '') + f'>{label}</a>' for url, label, key in routes)
+    routes = [('/', 'Overview', 'overview'), ('/#work', 'Ventures', 'ventures'), ('/professional/', 'Professional', 'professional'), ('/personal/', 'Personal', 'personal')]
+    route_links = ''.join(f'<a class="route-link{" venture-nav" if key == "ventures" else ""}" href="{url}"' + (' aria-current="page"' if mode == key else '') + f'>{label}</a>' for url, label, key in routes)
     return f'''<header class="site-header" id="top"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="Sangam Baral — home"><span class="brand-symbol" aria-hidden="true">SB</span><span>Sangam Baral<span class="sr-only"> — home</span></span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span>MENU</span><span class="menu-icon" aria-hidden="true"></span></button>
@@ -199,10 +199,13 @@ def build():
         s = STORIES[p['id']]
         source_action = f'<a class="button button-dark" href="{esc(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>' if p['sourceUrl'] else f'<a class="button button-dark" href="mailto:{PROFILE["email"]}?subject=Let%27s%20talk%20about%20{p["id"]}">Discuss this project <span aria-hidden="true">↗</span></a>'
         values = {key.upper(): esc(value) for key, value in s.items() if isinstance(value, str)}
-        next_project = PROJECTS[(i+1) % len(PROJECTS)]
+        next_project = next(item for item in PROJECTS if item['id'] == 'powerveyra') if p['id'] == 'walsong-fit' else PROJECTS[(i+1) % len(PROJECTS)]
         values.update({'HEAD': head(f'{p["name"]} — Sangam Baral', p['summary'], f'/projects/{p["id"]}.html'), 'HEADER': header(), 'FOOTER': footer(), 'ID': p['id'], 'NAME': esc(p['name']), 'CATEGORY': esc(p['category']), 'STATUS': esc(p['status']), 'STACK': ' / '.join(esc(t) for t in p['stack']), 'SOURCE_ACTION': source_action, 'ILLUSTRATION_ALT': esc(f'Original concept illustration for {p["name"]}; no real customer or internal records.'), 'DETAILS': ''.join(f'<li>{esc(t)}</li>' for t in s['details']), 'NEXT_ID': next_project['id'], 'NEXT_NAME': esc(next_project['name'])})
-        (ROOT / f'projects/{p["id"]}.html').write_text(render(template, values), encoding='utf-8')
-    urls = [BASE + '/', BASE + '/professional/', BASE + '/personal/'] + [f'{BASE}/projects/{p["id"]}.html' for p in PROJECTS]
+        page = render(template, values)
+        if p['id'] not in {'powerveyra', 'walsong-fit'}:
+            page = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"')
+        (ROOT / f'projects/{p["id"]}.html').write_text(page, encoding='utf-8')
+    urls = [BASE + '/', BASE + '/professional/', BASE + '/personal/'] + [f'{BASE}/projects/{p["id"]}.html' for p in PROJECTS if p['id'] in {'powerveyra', 'walsong-fit'}]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>2026-12-13</lastmod></url>' for url in urls) + '\n</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
     print(f'Built overview, professional and personal routes, {len(PROJECTS)} project pages and sitemap.')

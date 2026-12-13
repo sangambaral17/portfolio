@@ -103,7 +103,21 @@ for path, page in pages.items():
 
 for svg in (ROOT / 'assets').glob('*.svg'):
     ET.parse(svg)
-ET.parse(ROOT / 'sitemap.xml')
+sitemap = ET.parse(ROOT / 'sitemap.xml')
+published = {item.text for item in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+assert published == {'https://sangambaral.com.np/', 'https://sangambaral.com.np/professional/', 'https://sangambaral.com.np/personal/', 'https://sangambaral.com.np/projects/powerveyra.html', 'https://sangambaral.com.np/projects/walsong-fit.html'}, 'Sitemap must promote only the main routes and selected case studies'
+for path in (ROOT / 'index.html', ROOT / 'professional/index.html'):
+    html = path.read_text(encoding='utf-8')
+    for url in ('https://urjaos.com/', 'https://janata.urjaos.com/', 'https://stock.urjaos.com/', 'https://urjaos.com/atlas/', 'https://urjaos.com/electricity/', 'https://urjaos.com/solar/', 'https://urjaos.com/hydro/', 'https://urjaos.com/calculator/', 'https://urjaos.com/arena/3d/'):
+        assert url in html, f'Missing verified destination: {url}'
+    assert 'DocuMind' not in html and 'In development' in html
+    assert 'assets/urjaos-wordmark.svg' in html
+for project in projects:
+    if project['id'] not in {'powerveyra', 'walsong-fit'}:
+        archived = ROOT / 'projects' / f'{project["id"]}.html'
+        assert 'content="noindex, follow"' in archived.read_text(encoding='utf-8')
+        assert f'https://sangambaral.com.np/projects/{project["id"]}.html' not in published
+assert 'href="/projects/powerveyra.html"' in (ROOT / 'projects/walsong-fit.html').read_text(encoding='utf-8')
 assert (ROOT / 'assets/social-card.png').read_bytes()[:8] == b'\x89PNG\r\n\x1a\n', 'Missing PNG social card'
 if errors:
     raise SystemExit('\n'.join(errors))
