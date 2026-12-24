@@ -68,7 +68,7 @@ try:
                     page.locator('[data-fluid-filter="energy"]').click()
                     assert page.locator('[data-fluid-project]:visible').count() == 2
                     page.locator('[data-fluid-filter="all"]').click()
-                    assert page.locator('[data-fluid-project]:visible').count() == 4
+                    assert page.locator('[data-fluid-project]:visible').count() == 6
                     page.locator('[data-ecosystem="data"]').click()
                     assert page.locator('#ecosystem-name').inner_text() == 'AllData'
                     page.locator('[data-stage="report"]').click()
@@ -121,7 +121,7 @@ try:
                 if width in (390, 1440) and path in ('/', '/professional/', '/personal/'):
                     page.screenshot(path=str(output / (str(width) + '-full-' + (path.strip('/') or 'home') + '.png')), full_page=True, animations='disabled')
             page.close()
-            print(f'PASS: {width}px — all ten routes, image decoding, navigation, no JS errors or horizontal overflow.')
+            print(f'PASS: {width}px — all eleven routes, image decoding, navigation, no JS errors or horizontal overflow.')
         browser.close()
 finally:
     server.shutdown()

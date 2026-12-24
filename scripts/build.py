@@ -5,7 +5,7 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://sangambaral.com.np'
-ASSET_VERSION = 'fluid-release-3'
+ASSET_VERSION = 'fluid-release-4'
 PROJECTS = json.loads((ROOT / 'content/projects.json').read_text(encoding='utf-8'))['projects']
 STORIES = json.loads((ROOT / 'content/stories.json').read_text(encoding='utf-8'))
 PROFILE = json.loads((ROOT / 'content/profile.json').read_text(encoding='utf-8'))
@@ -135,15 +135,16 @@ def make_covers():
     p += svg_text(500, 587, 'CONCEPT ILLUSTRATION · NO OPERATIONAL DATA', 8, '#586f87', 'text-anchor="middle" letter-spacing="1.2"')
     (assets / 'powerveyra.svg').write_text(svg_canvas(p, '#e2eafa'), encoding='utf-8')
 
-    f = '<circle cx="500" cy="325" r="222" fill="none" stroke="#bec9ae"/><circle cx="500" cy="325" r="266" fill="none" stroke="#cbd4bd" stroke-dasharray="2 8"/><g transform="rotate(-9 402 323)" filter="url(#shadow)"><rect x="298" y="99" width="214" height="428" rx="31" fill="#1b2d23"/><rect x="306" y="107" width="198" height="412" rx="25" fill="#f4f5eb"/><rect x="370" y="116" width="68" height="16" rx="8" fill="#1b2d23"/>'
-    f += svg_text(326, 162, 'W / WALSONG FIT', 9, '#254333', 'font-weight="bold"') + svg_text(326, 205, 'Your pace.', 28, '#1b2d23', 'font-weight="bold"') + svg_text(326, 236, 'Your progress.', 23, '#1b2d23')
-    f += '<rect x="324" y="260" width="162" height="108" rx="9" fill="#d4e4bd"/><path d="M348 317h18l8-27 15 49 12-35 9 13h50" fill="none" stroke="#365c37" stroke-width="2"/>' + svg_text(338, 353, 'ONE DAY AT A TIME', 8, '#365c37')
+    f = '<circle cx="500" cy="325" r="222" fill="none" stroke="#d6b39d"/><circle cx="500" cy="325" r="266" fill="none" stroke="#dcc8b9" stroke-dasharray="2 8"/><g transform="rotate(-9 402 323)" filter="url(#shadow)"><rect x="298" y="99" width="214" height="428" rx="31" fill="#25211f"/><rect x="306" y="107" width="198" height="412" rx="25" fill="#fff3e8"/><rect x="370" y="116" width="68" height="16" rx="8" fill="#25211f"/>'
+    f += svg_text(326, 162, 'EMBER ATHLETIC CLUB', 9, '#6b3621', 'font-weight="bold"') + svg_text(326, 205, 'Built to', 28, '#25211f', 'font-weight="bold"') + svg_text(326, 236, 'Become.', 23, '#25211f')
+    f += '<rect x="324" y="260" width="162" height="108" rx="9" fill="#f4ceb0"/><path d="M348 317h18l8-27 15 49 12-35 9 13h50" fill="none" stroke="#a14e24" stroke-width="2"/>' + svg_text(338, 353, 'ONE DAY AT A TIME', 8, '#a14e24')
     for y, label in [(399, 'Training'), (442, 'Nutrition'), (485, 'Recovery')]:
-        f += f'<path d="M327 {y+11}H484" stroke="#d3d9ca"/>' + svg_text(329, y, label, 11, '#254333') + svg_text(469, y, '+', 15, '#254333')
-    f += '</g><g transform="rotate(10 600 360)" filter="url(#shadow)"><rect x="518" y="218" width="202" height="280" rx="17" fill="#294635"/>' + svg_text(541, 255, 'SMALL STEPS.', 9, '#cce1bb', 'letter-spacing="1.3"') + svg_text(541, 285, 'Lasting habits.', 22, '#f2f5e8')
-    f += '<circle cx="619" cy="370" r="57" fill="none" stroke="#48624b" stroke-width="11"/><path d="M619 313a57 57 0 1 1-54 75" fill="none" stroke="#d2e9a9" stroke-width="11" stroke-linecap="round"/>' + svg_text(619, 377, 'MOVE', 13, '#f2f5e8', 'text-anchor="middle" letter-spacing="2"') + svg_text(542, 465, 'TRAIN / FUEL / RECOVER', 8, '#cce1bb', 'letter-spacing=".5"') + '</g>'
-    f += svg_text(500, 587, 'CONCEPT ILLUSTRATION · NOT PERSONAL HEALTH RECORDS', 8, '#52674b', 'text-anchor="middle" letter-spacing="1"')
-    (assets / 'walsong-fit.svg').write_text(svg_canvas(f, '#dfe7d1'), encoding='utf-8')
+        f += f'<path d="M327 {y+11}H484" stroke="#e4cebe"/>' + svg_text(329, y, label, 11, '#6b3621') + svg_text(469, y, '+', 15, '#6b3621')
+    f += '</g><g transform="rotate(10 600 360)" filter="url(#shadow)"><rect x="518" y="218" width="202" height="280" rx="17" fill="#402b22"/>' + svg_text(541, 255, 'SMALL STEPS.', 9, '#f5c49c', 'letter-spacing="1.3"') + svg_text(541, 285, 'Lasting habits.', 22, '#fff6ed')
+    f += '<circle cx="619" cy="370" r="57" fill="none" stroke="#79513b" stroke-width="11"/><path d="M619 313a57 57 0 1 1-54 75" fill="none" stroke="#ffbf86" stroke-width="11" stroke-linecap="round"/>' + svg_text(619, 377, 'MOVE', 13, '#fff6ed', 'text-anchor="middle" letter-spacing="2"') + svg_text(542, 465, 'TRAIN / FUEL / RECOVER', 8, '#f5c49c', 'letter-spacing=".5"') + '</g>'
+    f += svg_text(500, 587, 'CONCEPT ILLUSTRATION · NOT PERSONAL HEALTH RECORDS', 8, '#70482f', 'text-anchor="middle" letter-spacing="1"')
+    (assets / 'ember.svg').write_text(svg_canvas(f, '#f3e5d8'), encoding='utf-8')
+    (assets / 'walsong-fit.svg').write_bytes((assets / 'ember.svg').read_bytes())
 
     b = '<g stroke="#d6bea8" fill="none" opacity=".7">' + ''.join(f'<path d="M{x} 0V650M0 {x}H1000"/>' for x in range(0, 1001, 60)) + '</g><path d="M0 475Q180 275 330 400T650 290T1000 235V650H0Z" fill="#d8c5ad"/><path d="M0 565Q140 350 350 480T660 420T1000 330V650H0Z" fill="#bfbaa0"/>'
     b += '<g filter="url(#shadow)"><rect x="195" y="123" width="610" height="397" rx="8" fill="#f8f3e9"/><path d="M195 315L350 188l90 94 85-116 126 162 70-63 84 86v169H195Z" fill="#e7e4d3"/><path d="M195 396l120-74 103 53 147-83 95 114 145-64v178H195Z" fill="#c9d5bf"/><path d="M195 481l131-64 149 46 118-59 212 77v39H195Z" fill="#8ca48a"/>'
@@ -226,18 +227,25 @@ def build():
     personal = render(template, {'HEAD': head('Sangam Baral — Life Outside the Code', 'The personal side of Sangam Baral: travel, video games, exploring AI and technology, and capturing the natural world through a lens.', '/personal/', 'personal-social.png'), 'HEADER': header('personal'), 'FOOTER': footer('personal'), **personal_images})
     (ROOT / 'personal/index.html').write_text(personal, encoding='utf-8')
     template = (ROOT / 'templates/project.html').read_text(encoding='utf-8')
+    featured_cases = [p for p in PROJECTS if p['id'] in {'powerveyra', 'ember', 'abroadmitra', 'nepalkhata'}]
     for i, p in enumerate(PROJECTS):
         s = STORIES[p['id']]
         source_action = f'<a class="button button-dark" href="{esc(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>' if p['sourceUrl'] else f'<a class="button button-dark" href="mailto:{PROFILE["email"]}?subject=Let%27s%20talk%20about%20{p["id"]}">Discuss this project <span aria-hidden="true">↗</span></a>'
+        if p.get('publicProductUrl'):
+            source_action = f'<a class="button button-dark" href="{esc(p["publicProductUrl"])}">Visit EMBER Athletic Club <span aria-hidden="true">↗</span></a>'
         values = {key.upper(): esc(value) for key, value in s.items() if isinstance(value, str)}
-        next_project = next(item for item in PROJECTS if item['id'] == 'powerveyra') if p['id'] == 'walsong-fit' else PROJECTS[(i+1) % len(PROJECTS)]
+        next_project = featured_cases[(featured_cases.index(p)+1) % len(featured_cases)] if p in featured_cases else featured_cases[0]
         values.update({'HEAD': head(f'{p["name"]} — Sangam Baral', p['summary'], f'/projects/{p["id"]}.html'), 'HEADER': header(), 'FOOTER': footer(), 'ID': p['id'], 'NAME': esc(p['name']), 'CATEGORY': esc(p['category']), 'STATUS': esc(p['status']), 'STACK': ' / '.join(esc(t) for t in p['stack']), 'SOURCE_ACTION': source_action, 'ILLUSTRATION_ALT': esc(f'Original concept illustration for {p["name"]}; no real customer or internal records.'), 'DETAILS': ''.join(f'<li>{esc(t)}</li>' for t in s['details']), 'NEXT_ID': next_project['id'], 'NEXT_NAME': esc(next_project['name'])})
         page = render(template, values)
-        if p['id'] not in {'powerveyra', 'walsong-fit'}:
+        if p['id'] not in {'powerveyra', 'ember', 'abroadmitra', 'nepalkhata'}:
             page = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"')
         (ROOT / f'projects/{p["id"]}.html').write_text(page, encoding='utf-8')
-    urls = [BASE + '/', BASE + '/professional/', BASE + '/personal/'] + [f'{BASE}/projects/{p["id"]}.html' for p in PROJECTS if p['id'] in {'powerveyra', 'walsong-fit'}]
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>2026-12-13</lastmod></url>' for url in urls) + '\n</urlset>\n'
+        if p['id'] == 'ember':
+            # Compatibility route, canonical points to /projects/ember.html.
+            legacy = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"')
+            (ROOT / 'projects/walsong-fit.html').write_text(legacy, encoding='utf-8')
+    urls = [BASE + '/', BASE + '/professional/', BASE + '/personal/'] + [f'{BASE}/projects/{p["id"]}.html' for p in PROJECTS if p['id'] in {'powerveyra', 'ember', 'abroadmitra', 'nepalkhata'}]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>2026-12-24</lastmod></url>' for url in urls) + '\n</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
     print(f'Built overview, professional and personal routes, {len(PROJECTS)} project pages and sitemap.')
 

@@ -78,6 +78,9 @@
   const entries = [
     ['Overview','Introduction and professional credentials','/'],
     ['Selected ventures','UrjaOS, energy, citizen tools, AllData, stock','/#work'],
+    ['EMBER Athletic Club','Training, nutrition, recovery and fitness','/projects/ember.html'],
+    ['NepalKhata','Local-first inventory and invoicing','/projects/nepalkhata.html'],
+    ['AbroadMitra','University discovery and recommendations','/projects/abroadmitra.html'],
     ['Engineering projects','Energy, software, product and AI','/#engineering'],
     ['UrjaOS ecosystem','Four independent initiatives','/#universe'],
     ['Professional profile','Career, employment, education, skills and consulting','/professional/'],

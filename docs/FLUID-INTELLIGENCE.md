@@ -40,3 +40,7 @@ CI browser and Lighthouse results are evidence only after the workflow completes
 - Removed large shadow interpolation and search backdrop blur, kept short intentional transform and color feedback, stabilized the desktop ecosystem panel, and asynchronously decoded lazy engineering images.
 - Added repeated wheel direction-change regression. Actual frame rate depends on browser, device, refresh rate, and workload; 500 FPS is not a guaranteed or meaningful browser target.
 - Sangam authorized merging to main after quality verification. Existing automatic hosting integration may publish from main; do not alter hosting or DNS configuration.
+
+## Project curation
+- EMBER Athletic Club replaces Walsong Fit visually; verified private repository README identifies the live founder-edition endpoint. The new canonical case is /projects/ember.html; the old path remains a noindex compatibility page. No private repository link or member data is exposed.
+- SolarScope and HydroScope are named explicitly with preliminary-study limitations; only their existing public UrjaOS workspaces are linked. JanataOS, NepalKhata and AbroadMitra are selected public repositories with reviewed README context. Other legacy case studies remain accessible by URL but are not promoted.
