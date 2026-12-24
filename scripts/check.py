@@ -112,6 +112,7 @@ for path in (ROOT / 'index.html', ROOT / 'professional/index.html'):
         assert url in html, f'Missing verified destination: {url}'
     assert 'DocuMind' not in html and 'In development' in html
     assert 'assets/urjaos-wordmark.svg' in html
+    assert 'https://alldata.urjaos.com/' in html
 for project in projects:
     if project['id'] not in {'powerveyra', 'walsong-fit'}:
         archived = ROOT / 'projects' / f'{project["id"]}.html'
@@ -170,3 +171,16 @@ print('PASS: four personal worlds, image availability and interactive controls.'
 assert 'id="discovery-pick"' in personal and 'id="discovery-result"' in personal
 assert 'Life Outside the Code' in personal
 print('PASS: discovery deck controls and synchronized personal-page title.')
+
+
+# Portrait-led identity: image availability, metadata, and professional print action.
+portrait = ROOT / 'assets/sangam-baral.webp'
+assert portrait.read_bytes()[:4] == b'RIFF' and portrait.read_bytes()[8:12] == b'WEBP'
+for route in (ROOT / 'index.html', ROOT / 'professional/index.html'):
+    source = route.read_text(encoding='utf-8')
+    assert 'src="/assets/sangam-baral.webp"' in source
+    assert 'href="/assets/sangam-baral.webp" fetchpriority="high"' in source
+    assert '"image": "https://sangambaral.com.np/assets/sangam-baral.webp"' in source
+assert 'class="focus-grid"' in (ROOT / 'index.html').read_text(encoding='utf-8')
+assert 'print-profile' in professional and 'window.print()' in (ROOT / 'assets/main.js').read_text(encoding='utf-8')
+print('PASS: portrait, portrait preload, structured identity metadata, focus links and print action.')

@@ -1,5 +1,6 @@
 """Optional real-browser smoke tests. Run: pip install playwright; playwright install chromium; python scripts/browser-check.py."""
 from pathlib import Path
+import os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
@@ -11,7 +12,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None)
         for width, height in [(320,740),(390,844),(768,1024),(1440,900)]:
             page = browser.new_page(viewport={'width':width,'height':height})
             errors = []
@@ -30,6 +31,16 @@ try:
                     assert menu.get_attribute('aria-expanded') == 'true'
                     page.keyboard.press('Escape')
                     assert menu.get_attribute('aria-expanded') == 'false'
+                if path in ('/', '/professional/'):
+                    portrait = page.locator('img[src="/assets/sangam-baral.webp"]')
+                    assert portrait.count() == 1
+                    assert portrait.evaluate('(img) => img.naturalWidth === 1080 && img.naturalHeight === 1440')
+                if path == '/':
+                    assert page.locator('.focus-card').count() == 3
+                if path == '/professional/':
+                    page.evaluate('window.print = () => { window.profilePrinted = true; }')
+                    page.locator('.print-profile').click()
+                    assert page.evaluate('window.profilePrinted === true')
                 if path == '/personal/':
                     seen = set()
                     for _ in range(12):
