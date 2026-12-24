@@ -321,3 +321,9 @@ body .fluid-hero h1,body .professional-intro h1,.fluid-personal .life-hero h1,.f
 .fluid-case .case-intro .case-kicker{margin-top:32px}
 .fluid-case .case-intro .case-lead{margin-top:24px}
 .fluid-case .fluid-reading{margin-bottom:15px}
+/* Personal-world legacy selectors must not override the shared bright footer. */
+body.mode-personal.fluid-personal .contact-section{background:#e9edff;color:#18233c}
+body.mode-personal.fluid-personal .contact-section .contact-top>.eyebrow,body.mode-personal.fluid-personal .contact-section .contact-top>p{font-size:14px;color:#52617a}
+body.mode-personal.fluid-personal .contact-section .copy-email,body.mode-personal.fluid-personal .contact-section .share-page,body.mode-personal.fluid-personal .contact-section .social-links a{font-size:14px;color:#18233c}
+body.mode-personal.fluid-personal .contact-section .footer-bottom .mono{font-size:11px;color:#52617a}
+.fluid-personal .life-discovery h2{font-size:25px;font-weight:700;line-height:1.2;color:#18233c}

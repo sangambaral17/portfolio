@@ -23,8 +23,8 @@ def header(mode='professional'):
     routes = [('/', 'Overview', 'overview'), ('/#work', 'Ventures', 'ventures'), ('/professional/', 'Professional', 'professional'), ('/personal/', 'Personal', 'personal')]
     route_links = ''.join(f'<a class="route-link{" venture-nav" if key == "ventures" else ""}" href="{url}"' + (' aria-current="page"' if mode == key else '') + f'>{label}</a>' for url, label, key in routes)
     return f'''<header class="site-header" id="top"><div class="wrap header-inner">
-<a class="brand" href="/" aria-label="Sangam Baral — home"><span class="brand-symbol" aria-hidden="true">SB</span><span>Sangam Baral<span class="sr-only"> — home</span></span></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span>MENU</span><span class="menu-icon" aria-hidden="true"></span></button>
+<a class="brand" href="/" aria-label="SB Sangam Baral — home"><span class="brand-symbol" aria-hidden="true">SB</span><span>Sangam Baral<span class="sr-only"> — home</span></span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu navigation"><span>MENU</span><span class="menu-icon" aria-hidden="true"></span></button>
 <nav class="site-nav" id="site-navigation" aria-label="Main navigation">{route_links}<div class="fluid-tools" data-enhancement><button class="fluid-tool" type="button" data-search-open aria-label="Search website"><span class="fluid-tool-icon" aria-hidden="true">⌕</span> Search</button><button class="fluid-tool" type="button" data-motion-toggle aria-pressed="false" aria-label="Reduce website motion">Motion</button></div><a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></nav></div></header>'''
 
 
