@@ -102,3 +102,6 @@ if (shareButton && shareStatus) {
     }
   });
 }
+
+// Browser-native printing keeps professional content accessible without a service.
+document.querySelector('.print-profile')?.addEventListener('click', () => window.print());

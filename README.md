@@ -52,3 +52,14 @@ The homepage and professional route now feature the UrjaOS ecosystem, a smaller 
 Shared sections: `templates/ventures.html` and `templates/engineering.html`. Verified public venture and module destinations; product maturity is distinct from public availability. Authentic UrjaOS brand and development previews are used with scope labels.
 
 The header includes a direct Ventures link across all routes. Five legacy case studies are kept for URL compatibility but no longer advertised in the sitemap and are marked `noindex, follow`. The selected two case studies link to each other rather than sending visitors into the archive. `scripts/check.py` includes explicit product-link and discovery-boundary assertions.
+
+## Portrait-led founder redesign — 24 December 2026
+
+The overview and professional profile use the owner-supplied WebP photograph
+unchanged. The homepage foregrounds software engineering, energy and product
+ownership, with a direct credential strip, focus links and the existing case
+studies. The public UrjaOS AllData link is included with partial-coverage
+qualifications. Print profile opens the browser's native print dialog; all
+content and navigation remain available without JavaScript. Existing personal
+and project routes, privacy boundaries and custom-domain configuration are
+preserved. Keep the source templates and generated pages synchronized.

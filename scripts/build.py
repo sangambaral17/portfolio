@@ -36,10 +36,15 @@ def footer(mode='professional'):
 
 def head(title, description, path='/', social_image='social-card.png'):
     structured = {'@context': 'https://schema.org', '@type': 'Person', 'name': PROFILE['name'], 'jobTitle': PROFILE['role'], 'url': BASE + '/', 'sameAs': [PROFILE['linkedin'], PROFILE['github']]}
+    if path in ('/', '/professional/'):
+        structured['image'] = BASE + '/assets/sangam-baral.webp'
     theme = '#f4eee5' if path == '/personal/' else '#f6f5f0'
     stylesheet = 'founder-bundle.css' if path in ('/', '/professional/') else 'site-bundle.css'
     hero_asset = 'personal-hero.webp' if path == '/personal/' and (ROOT / 'assets/personal-hero.webp').is_file() else 'personal-landscape.jpg'
-    hero_preload = f'<link rel="preload" as="image" href="/assets/{hero_asset}" fetchpriority="high">' if path in ('/', '/personal/') else ''
+    if path in ('/', '/professional/'):
+        hero_asset = 'sangam-baral.webp'
+    hero_preload = f'<link rel="preload" as="image" href="/assets/{hero_asset}" fetchpriority="high">' if path in ('/', '/professional/', '/personal/') else ''
+    stylesheet_version = '20261224-portrait' if stylesheet == 'founder-bundle.css' else '20261213-5'
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
@@ -52,7 +57,7 @@ def head(title, description, path='/', social_image='social-card.png'):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 {hero_preload}
-<link rel="stylesheet" href="/assets/{stylesheet}?v=20261213-5">
+<link rel="stylesheet" href="/assets/{stylesheet}?v={stylesheet_version}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sangam Baral">
 <meta property="og:title" content="{esc(title)}">
@@ -200,7 +205,7 @@ def build():
     professional = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer', 'Explore Sangam Baral’s professional experience in software architecture, energy automation, product engineering, AI and independent ventures.', '/professional/', 'professional-social.png'), 'HEADER': header('professional'), 'FOOTER': footer('professional'), 'VENTURES': ventures, 'ENGINEERING': engineering, 'FEATURED': '\n'.join(featured), 'MORE': '\n'.join(more), 'EXPERIENCE': '\n'.join(experience), 'PRACTICE': practice_html})
     (ROOT / 'professional/index.html').write_text(professional, encoding='utf-8')
     template = (ROOT / 'templates/overview.html').read_text(encoding='utf-8')
-    overview = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer | Founder of UrjaOS', 'Sangam Baral, Software & Product Engineer and founder of UrjaOS, based in Kathmandu, Nepal. Explore energy engineering, JanataOS, UrjaOS Stock and selected professional work.'), 'HEADER': header('overview'), 'FOOTER': footer('overview'), 'VENTURES': ventures, 'ENGINEERING': engineering})
+    overview = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer | Founder of UrjaOS', 'Sangam Baral, Software & Product Engineer and founder of UrjaOS, based in Kathmandu, Nepal. Explore energy engineering, UrjaOS AllData, citizen technology, financial research and selected professional work.'), 'HEADER': header('overview'), 'FOOTER': footer('overview'), 'VENTURES': ventures, 'ENGINEERING': engineering})
     (ROOT / 'index.html').write_text(overview, encoding='utf-8')
     # Optional visual release: never reference an unpublished binary asset.
     personal_images = {}
