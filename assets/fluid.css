@@ -415,3 +415,28 @@ body .contact-section .email-link {overflow-wrap:anywhere}
   .fluid-scroll-progress {display:none!important}
 }
 html[data-motion=minimal] .fluid-scroll-progress {display:none!important}
+
+/* Release motion pass: the scroll surface is static and predictable.
+   Keep depth at rest; avoid interpolating large shadows or filters. */
+.fluid-focus-card,.founder-page .venture-flagship,.founder-page .venture-card,
+.founder-page .engineering-card,.founder-page .selected-other article,.founder-page .data-venture {
+  transition:transform 220ms var(--fluid-ease), border-color 180ms var(--fluid-ease);
+}
+body .founder-btn,body .life-primary,body .button-dark {
+  transition:transform 180ms var(--fluid-ease),background-color 180ms var(--fluid-ease),border-color 180ms var(--fluid-ease);
+}
+.founder-page .engineering-card img {transition:none}
+.fluid-search-dialog::backdrop {backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(hover:hover) and (pointer:fine) {
+  .fluid-focus-card:hover,.founder-page .venture-card:hover,.founder-page .engineering-card:hover {
+    transform:translateY(-2px);
+  }
+}
+@media(hover:none), (pointer:coarse) {
+  .fluid-focus-card:hover,.founder-page .venture-card:hover,.founder-page .engineering-card:hover,
+  body .contact-section .contact-arrow:hover {transform:none}
+}
+/* Preserve layout when changing ecosystem or playground content. */
+@media(min-width:901px) {
+  .fluid-universe-panel {min-height:370px}
+}

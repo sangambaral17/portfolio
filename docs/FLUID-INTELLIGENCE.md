@@ -34,3 +34,9 @@ CI browser and Lighthouse results are evidence only after the workflow completes
 - Scrolling stays native: anchor smooth behavior, responsive sticky-header offset, no wheel/touch interception, no frame-by-frame JavaScript scroll loop. A two-pixel progress line uses native scroll timeline where supported; no indicator where unsupported or when motion is reduced. Removed expensive sticky header backdrop filter. Subtle one-time headings only, not full cards, and no entrance on first viewport.
 - Section navigation, consistent section rhythm, card geometry, readable text wrapping, calm interaction timing and official emerald accent for ecosystem cards.
 - Regression: native anchor offset, wheel movement, back-to-top, reduced-motion behavior, actual logo decoding, four viewports across ten routes. Full-page screenshot evidence for three principal routes at 390 and 1440 px. Actual CI outcome is recorded in the PR workflow, not assumed.
+
+## Release motion pass
+- Removed section-reveal observers and Web Animations API entrance effects entirely: the content is always fully readable, with no scroll-time JavaScript, layout reads, or animation queues. Native CSS scroll progress remains optional and reduced motion respected.
+- Removed large shadow interpolation and search backdrop blur, kept short intentional transform and color feedback, stabilized the desktop ecosystem panel, and asynchronously decoded lazy engineering images.
+- Added repeated wheel direction-change regression. Actual frame rate depends on browser, device, refresh rate, and workload; 500 FPS is not a guaranteed or meaningful browser target.
+- Sangam authorized merging to main after quality verification. Existing automatic hosting integration may publish from main; do not alter hosting or DNS configuration.

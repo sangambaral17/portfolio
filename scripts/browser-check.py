@@ -50,6 +50,12 @@ try:
                     before = page.evaluate("scrollY")
                     page.mouse.wheel(0, 360)
                     page.wait_for_function("y => scrollY > y + 80", arg=before)
+                    # Successive wheel inputs must respond immediately in both directions.
+                    for dy in (240, 240, -240, -240):
+                        y = page.evaluate("scrollY")
+                        page.mouse.wheel(0, dy)
+                        page.wait_for_function("([y,dy]) => dy > 0 ? scrollY > y + 60 : scrollY < y - 60", arg=[y,dy], timeout=5000)
+                        page.wait_for_timeout(100)
                     page.locator('.footer-bottom a[href="#top"]').click()
                     page.wait_for_function("scrollY < 5")
                     assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == 'smooth'

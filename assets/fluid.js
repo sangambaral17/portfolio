@@ -26,26 +26,9 @@
   });
   reduced.addEventListener?.('change', updateMotion);
   updateMotion();
-  // Native compositor scrolling remains entirely under browser control.
-  // Only headings receive a one-time, short entrance after the first viewport.
-  // No wheel/touch listeners, no scroll loops, no layout-driven animation.
-  if ('IntersectionObserver' in window && !reduced.matches && !minimal) {
-    const observer = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (root.dataset.motion === 'calm' && typeof target.animate === 'function') {
-          target.animate([
-            {opacity: .98, transform: 'translateY(4px)'},
-            {opacity: 1, transform: 'translateY(0)'}
-          ], {duration: 360, easing: 'cubic-bezier(.2,.65,.3,1)'});
-        }
-      }
-    }, {threshold: .18});
-    $$('.fluid-section-heading, .founder-section-heading, .life-heading, .fluid-reflection-copy')
-      .filter(el => el.getBoundingClientRect().top > innerHeight)
-      .forEach(el => observer.observe(el));
-  }
+  // Scroll belongs to the browser. No reveal observers, wheel interception,
+  // frame callbacks or layout reads during scrolling. A native CSS progress
+  // line and deliberate interaction transitions supply calm visual feedback.
   const products = {
     energy: ['Public screening tools','Energy','Energy intelligence, geographic context, plant engineering and electricity infrastructure. Preliminary studies, not certified designs or operational control.','https://urjaos.com/'],
     data: ['Public data platform','AllData','A starting point for exploring Nepal’s public data and national indicators. Coverage varies with available sources.','https://alldata.urjaos.com/'],
