@@ -37,6 +37,10 @@ try:
                     assert portrait.evaluate('(img) => img.naturalWidth === 1080 && img.naturalHeight === 1440')
                 if path == '/':
                     assert page.locator('.focus-card').count() == 3
+                    # The legacy identity stylesheet must not constrain this hero.
+                    assert page.locator('.founder-identity-description').evaluate("(el) => getComputedStyle(el).display === 'block'")
+                    assert page.locator('.founder-identity-actions').evaluate("(el) => getComputedStyle(el).marginLeft === '0px'")
+                    assert page.locator('.founder-identity-description').evaluate("(el) => el.getBoundingClientRect().width >= Math.min(300, el.parentElement.getBoundingClientRect().width) - 2")
                 if path == '/professional/':
                     page.evaluate('window.print = () => { window.profilePrinted = true; }')
                     page.locator('.print-profile').click()

@@ -44,7 +44,7 @@ def head(title, description, path='/', social_image='social-card.png'):
     if path in ('/', '/professional/'):
         hero_asset = 'sangam-baral.webp'
     hero_preload = f'<link rel="preload" as="image" href="/assets/{hero_asset}" fetchpriority="high">' if path in ('/', '/professional/', '/personal/') else ''
-    stylesheet_version = '20261224-portrait' if stylesheet == 'founder-bundle.css' else '20261213-5'
+    stylesheet_version = '20261224-portrait-layout' if stylesheet == 'founder-bundle.css' else '20261213-5'
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
