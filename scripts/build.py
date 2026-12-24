@@ -186,7 +186,7 @@ def build():
     ventures = (ROOT / 'templates/ventures.html').read_text(encoding='utf-8')
     engineering = (ROOT / 'templates/engineering.html').read_text(encoding='utf-8')
     fluid = {'UNIVERSE': (ROOT / 'templates/universe.html').read_text(), 'LAB': (ROOT / 'templates/lab.html').read_text(), 'PORTRAIT': '<img src="/assets/fluid-portrait.webp" width="1080" height="1440" alt="Sangam Baral wearing glasses and a checked blazer" fetchpriority="high">'}
-    artwork = '<figure class="fluid-art"><img src="/assets/fluid-art.webp" width="1200" height="800" alt="Original abstract study in cobalt glass, lavender metal and peach stone" loading="lazy" decoding="async"><figcaption>Fluid Intelligence — an original visual study in connected forms.</figcaption></figure>'
+    artwork = '<img src="/assets/fluid-art.webp" width="1200" height="800" alt="Original abstract study in cobalt glass, lavender metal and peach stone" loading="lazy" decoding="async">'
     featured = []
     more = []
     for index, p in enumerate(PROJECTS):

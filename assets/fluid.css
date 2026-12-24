@@ -308,3 +308,16 @@ html[data-motion=minimal],html[data-motion=minimal] *,html[data-motion=minimal] 
 body.fluid-home *,body.fluid-professional *,body.fluid-personal *,body.fluid-case *{animation-iteration-count:1!important}
 .fluid-search-dialog:not([open]){display:none!important}
 html:not(.js) [data-enhancement]{display:none!important}
+/* Visual review: use comfortable optical tracking, clean portrait and readable case metadata. */
+body:is(.fluid-home,.fluid-professional,.fluid-personal,.fluid-case) :is(h1,h2,h3,h4,.case-subtitle){letter-spacing:-.027em!important;word-spacing:.025em}
+body .fluid-hero h1,body .professional-intro h1,.fluid-personal .life-hero h1,.fluid-case .case-intro h1{font-weight:700}
+.fluid-portrait-stage::before{inset:7px;border-radius:inherit;border-color:#ffffff4d}
+.fluid-portrait-orbit{display:none}
+.fluid-proof strong{letter-spacing:-.02em}
+.fluid-case .case-meta .mono{font-size:11px;letter-spacing:.045em}
+.fluid-case .case-meta p{font-size:14px;line-height:1.5}
+.fluid-case .case-kicker .eyebrow,.fluid-case .project-status{font-size:12px}
+.fluid-case .back-link{font-size:14px}
+.fluid-case .case-intro .case-kicker{margin-top:32px}
+.fluid-case .case-intro .case-lead{margin-top:24px}
+.fluid-case .fluid-reading{margin-bottom:15px}
