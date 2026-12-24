@@ -26,17 +26,25 @@
   });
   reduced.addEventListener?.('change', updateMotion);
   updateMotion();
-  if ('IntersectionObserver' in window) {
+  // Native compositor scrolling remains entirely under browser control.
+  // Only headings receive a one-time, short entrance after the first viewport.
+  // No wheel/touch listeners, no scroll loops, no layout-driven animation.
+  if ('IntersectionObserver' in window && !reduced.matches && !minimal) {
     const observer = new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        if (root.dataset.motion !== 'minimal') target.animate?.([
-          {opacity: .96, transform: 'translateY(5px)'}, {opacity: 1, transform: 'translateY(0)'}
-        ], {duration: 480, easing: 'cubic-bezier(.22,1,.36,1)'});
+        if (root.dataset.motion === 'calm' && typeof target.animate === 'function') {
+          target.animate([
+            {opacity: .98, transform: 'translateY(4px)'},
+            {opacity: 1, transform: 'translateY(0)'}
+          ], {duration: 360, easing: 'cubic-bezier(.2,.65,.3,1)'});
+        }
       }
-    }, {threshold: .1});
-    $$('.fluid-section-heading, .fluid-focus-card, .fluid-reflection-copy').forEach(el => observer.observe(el));
+    }, {threshold: .18});
+    $$('.fluid-section-heading, .founder-section-heading, .life-heading, .fluid-reflection-copy')
+      .filter(el => el.getBoundingClientRect().top > innerHeight)
+      .forEach(el => observer.observe(el));
   }
   const products = {
     energy: ['Public screening tools','Energy','Energy intelligence, geographic context, plant engineering and electricity infrastructure. Preliminary studies, not certified designs or operational control.','https://urjaos.com/'],

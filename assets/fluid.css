@@ -327,3 +327,91 @@ body.mode-personal.fluid-personal .contact-section .contact-top>.eyebrow,body.mo
 body.mode-personal.fluid-personal .contact-section .copy-email,body.mode-personal.fluid-personal .contact-section .share-page,body.mode-personal.fluid-personal .contact-section .social-links a{font-size:14px;color:#18233c}
 body.mode-personal.fluid-personal .contact-section .footer-bottom .mono{font-size:11px;color:#52617a}
 .fluid-personal .life-discovery h2{font-size:25px;font-weight:700;line-height:1.2;color:#18233c}
+
+/* Fluid Precision — canonical UrjaOS identity, consistent geometry, composited scroll. */
+:root {
+  --urja-teal: #006f64;
+  --urja-ink: #0b1f2a;
+  --fluid-space-section: clamp(3.25rem, 6vw, 6rem);
+  --fluid-space-card: clamp(1.25rem, 2.3vw, 2rem);
+  --fluid-radius-card: 24px;
+  --fluid-ease: cubic-bezier(.2,.65,.3,1);
+  scroll-padding-top: 96px;
+  scroll-behavior: smooth;
+}
+/* An opaque sticky header avoids per-frame backdrop rasterization, especially on mobile. */
+body .site-header, body.founder-page .site-header, body.mode-personal .site-header {
+  background: #fafbff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 #dce3f1;
+}
+body .brand-symbol, body.founder-page .brand-symbol, .fluid-chip-icon {
+  background: #e5f3ef;
+  border: 1px solid #cde5dd;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+body .brand-symbol img, .fluid-chip-icon img {width:100%;height:100%;object-fit:contain;display:block}
+body .brand {gap:10px;letter-spacing:-.02em;color:var(--urja-ink)}
+body .brand:hover {color:var(--urja-teal)}
+.fluid-proof .fluid-proof-brand {display:block;width:clamp(104px,11.2vw,144px);height:clamp(30px,3.2vw,41px);object-fit:contain;object-position:left center}
+.fluid-universe-map {background:radial-gradient(ellipse at 50% 50%,#e2f5ef 0%,#edf4f9 62%,#fbfcff 100%)}
+.fluid-universe-center {gap:8px;padding:18px 22px;border-color:#badbd1;box-shadow:0 12px 38px #0b1f2a11}
+.fluid-universe-logo {width:clamp(100px,13vw,158px);height:auto;display:block}
+.fluid-universe-center small {color:#405a60;line-height:1.4}
+.fluid-node[aria-pressed=true] {background:var(--urja-teal);border-color:var(--urja-teal)}
+.fluid-universe-panel {border-top:3px solid var(--urja-teal)}
+.founder-page .venture-flagship {background:#e9f5f1;border-color:#cfe5dd}
+.founder-page .venture-brand img {max-width:clamp(110px,15vw,180px);height:auto;object-fit:contain}
+.fluid-page-nav {display:flex;align-items:center;justify-content:center;gap:6px 10px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--fluid-border)}
+.fluid-page-nav a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border-radius:10px;color:var(--fluid-muted);font-size:14px;font-weight:650;text-decoration:none;transition:background-color 180ms var(--fluid-ease),color 180ms var(--fluid-ease)}
+.fluid-page-nav a:hover,.fluid-page-nav a:focus-visible {color:var(--urja-teal);background:#e4f2ee}
+.fluid-intent,.founder-page .founder-section {padding-block:var(--fluid-space-section)}
+.fluid-section-heading,.founder-page .founder-section-heading {align-items:end;gap:clamp(16px,3vw,48px);margin-bottom:clamp(22px,3vw,36px)}
+.fluid-section-heading>div,.founder-page .founder-section-heading>div {min-width:0}
+.fluid-section-heading h2,.founder-page .founder-section-heading h2 {text-wrap:balance}
+.fluid-focus-card,.founder-page .venture-flagship,.founder-page .venture-card,.founder-page .engineering-card,.fluid-universe-panel,.fluid-lab-layout,.fluid-personal .life-card,.fluid-case .case-figure {border-radius:var(--fluid-radius-card)}
+.fluid-focus-card,.fluid-note-grid details {padding:var(--fluid-space-card)}
+.fluid-focus-card p,.fluid-reflection-copy p,.fluid-universe-panel p,.fluid-case .case-lead {text-wrap:pretty}
+.fluid-focus-card h3,.fluid-stage-panel h3,.fluid-career-list h3 {overflow-wrap:break-word}
+.fluid-note-grid summary {min-height:56px}
+.fluid-note-grid summary span {transition:transform .2s var(--fluid-ease)}
+.fluid-case .case-story section>p {max-width:72ch}
+.fluid-case .case-subtitle {text-wrap:balance}
+body .contact-section .contact-heading h2 em {letter-spacing:inherit}
+body .contact-section .email-link {overflow-wrap:anywhere}
+/* Scroll progress is compositor-driven in supporting browsers; no JavaScript scroll handler. */
+.fluid-scroll-progress {display:none}
+@supports (animation-timeline: scroll(root block)) {
+  html:not([data-motion=minimal]) .fluid-scroll-progress {
+    display:block;position:absolute;inset:auto 0 0;height:2px;
+    transform-origin:left center;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--urja-teal),var(--fluid-blue));
+    animation:fluid-page-progress auto linear both;
+    animation-timeline:scroll(root block);
+    pointer-events:none;
+  }
+  @keyframes fluid-page-progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:900px) {
+  :root {scroll-padding-top:84px}
+  .fluid-page-nav {justify-content:flex-start;gap:4px;padding:8px 0}
+  .fluid-page-nav a {padding-inline:11px}
+}
+@media(max-width:680px) {
+  .fluid-section-heading,.founder-page .founder-section-heading {align-items:start}
+  .fluid-page-nav {gap:2px}
+  .fluid-page-nav a {font-size:13px;padding:8px 9px}
+  .fluid-proof .fluid-proof-brand {width:110px;height:32px}
+  .fluid-universe-center {padding:14px 16px}
+  .fluid-universe-logo {width:110px}
+  .fluid-focus-card,.fluid-note-grid details {padding:20px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .fluid-scroll-progress {display:none!important}
+}
+html[data-motion=minimal] .fluid-scroll-progress {display:none!important}

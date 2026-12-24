@@ -24,6 +24,8 @@ try:
                 page.goto(base + path, wait_until='domcontentloaded')
                 page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
                 assert page.locator('h1').count() == 1, (width,path)
+                assert page.locator('.brand-symbol img[src="/assets/urjaos-symbol.svg"]').count() == 1
+                assert page.locator('.brand-symbol img').evaluate('(img) => img.complete && img.naturalWidth > 0')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), (width,path,'horizontal overflow')
                 assert not errors, errors
                 if width <= 900:
@@ -38,6 +40,23 @@ try:
                     assert portrait.evaluate('(img) => img.naturalWidth === 1080 && img.naturalHeight === 1440')
                 if path == '/':
                     assert page.locator('.fluid-focus-card').count() == 3
+                    assert page.locator('.fluid-universe-logo[src="/assets/urjaos-wordmark.svg"]').count() == 1
+                    # Native anchor navigation must settle below the sticky header.
+                    page.locator('.fluid-page-nav a[href="#focus"]').click()
+                    page.wait_for_function("location.hash === '#focus' && Math.abs(document.querySelector('#focus').getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) < 5")
+                    # A native wheel action remains responsive without a custom scroll engine.
+                    before = page.evaluate("scrollY")
+                    page.mouse.wheel(0, 360)
+                    page.wait_for_function("y => scrollY > y + 80", arg=before)
+                    page.locator('.footer-bottom a[href="#top"]').click()
+                    page.wait_for_function("scrollY < 5")
+                    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == 'smooth'
+                    page.emulate_media(reduced_motion='reduce')
+                    page.wait_for_function("document.documentElement.dataset.motion === 'minimal'")
+                    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == 'auto'
+                    assert not page.locator('.fluid-scroll-progress').is_visible()
+                    page.emulate_media(reduced_motion='no-preference')
+                    page.wait_for_function("document.documentElement.dataset.motion === 'calm'")
                     page.locator('[data-fluid-filter="energy"]').click()
                     assert page.locator('[data-fluid-project]:visible').count() == 2
                     page.locator('[data-fluid-filter="all"]').click()
@@ -91,6 +110,8 @@ try:
                 output = ROOT / 'reports' / 'visual'
                 output.mkdir(parents=True, exist_ok=True)
                 page.screenshot(path=str(output / (str(width) + '-' + (path.strip('/').replace('/', '-').replace('.html','') or 'home') + '.png')), animations='disabled')
+                if width in (390, 1440) and path in ('/', '/professional/', '/personal/'):
+                    page.screenshot(path=str(output / (str(width) + '-full-' + (path.strip('/') or 'home') + '.png')), full_page=True, animations='disabled')
             page.close()
             print(f'PASS: {width}px — all ten routes, image decoding, navigation, no JS errors or horizontal overflow.')
         browser.close()

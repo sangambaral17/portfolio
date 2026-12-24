@@ -27,3 +27,10 @@ Design: bright porcelain, cobalt, violet, mint and peach; editorial identity, po
 | 20 | Isolation and approval | Separate preview branch; no main merge or live domain change permitted |
 
 CI browser and Lighthouse results are evidence only after the workflow completes. This matrix does not claim visual or assistive technology checks that have not occurred.
+
+## Fluid Precision refinement
+
+- Canonical brand files: `UrjaOS/UrjaOS` main, `apps/web/public/brand/symbol.svg` (Git blob `b7c622e2b925056cbe8453bbe410deb794e14e02`) and `wordmark.svg` (Git blob `33bfd92f94e0f400bfb6ccb7c695f22ae8c4ae1f`). Byte-identical assets are used for the header, favicon, proof strip, portrait detail, venture and ecosystem. Personal name remains the site identity.
+- Scrolling stays native: anchor smooth behavior, responsive sticky-header offset, no wheel/touch interception, no frame-by-frame JavaScript scroll loop. A two-pixel progress line uses native scroll timeline where supported; no indicator where unsupported or when motion is reduced. Removed expensive sticky header backdrop filter. Subtle one-time headings only, not full cards, and no entrance on first viewport.
+- Section navigation, consistent section rhythm, card geometry, readable text wrapping, calm interaction timing and official emerald accent for ecosystem cards.
+- Regression: native anchor offset, wheel movement, back-to-top, reduced-motion behavior, actual logo decoding, four viewports across ten routes. Full-page screenshot evidence for three principal routes at 390 and 1440 px. Actual CI outcome is recorded in the PR workflow, not assumed.

@@ -5,7 +5,7 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://sangambaral.com.np'
-ASSET_VERSION = 'fluid-preview-1'
+ASSET_VERSION = 'fluid-precision-2'
 PROJECTS = json.loads((ROOT / 'content/projects.json').read_text(encoding='utf-8'))['projects']
 STORIES = json.loads((ROOT / 'content/stories.json').read_text(encoding='utf-8'))
 PROFILE = json.loads((ROOT / 'content/profile.json').read_text(encoding='utf-8'))
@@ -22,10 +22,10 @@ LINKEDIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 def header(mode='professional'):
     routes = [('/', 'Overview', 'overview'), ('/#work', 'Ventures', 'ventures'), ('/professional/', 'Professional', 'professional'), ('/personal/', 'Personal', 'personal')]
     route_links = ''.join(f'<a class="route-link{" venture-nav" if key == "ventures" else ""}" href="{url}"' + (' aria-current="page"' if mode == key else '') + f'>{label}</a>' for url, label, key in routes)
-    return f'''<header class="site-header" id="top"><div class="wrap header-inner">
-<a class="brand" href="/" aria-label="SB Sangam Baral — home"><span class="brand-symbol" aria-hidden="true">SB</span><span>Sangam Baral<span class="sr-only"> — home</span></span></a>
+    return f'''<div id="top" aria-hidden="true"></div><header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="Sangam Baral — home"><span class="brand-symbol" aria-hidden="true"><img src="/assets/urjaos-symbol.svg" alt="" aria-hidden="true" width="80" height="80"></span><span>Sangam Baral<span class="sr-only"> — home</span></span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu navigation"><span>MENU</span><span class="menu-icon" aria-hidden="true"></span></button>
-<nav class="site-nav" id="site-navigation" aria-label="Main navigation">{route_links}<div class="fluid-tools" data-enhancement><button class="fluid-tool" type="button" data-search-open aria-label="Search website"><span class="fluid-tool-icon" aria-hidden="true">⌕</span> Search</button><button class="fluid-tool" type="button" data-motion-toggle aria-pressed="false" aria-label="Reduce website motion">Motion</button></div><a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></nav></div></header>'''
+<nav class="site-nav" id="site-navigation" aria-label="Main navigation">{route_links}<div class="fluid-tools" data-enhancement><button class="fluid-tool" type="button" data-search-open aria-label="Search website"><span class="fluid-tool-icon" aria-hidden="true">⌕</span> Search</button><button class="fluid-tool" type="button" data-motion-toggle aria-pressed="false" aria-label="Reduce website motion">Motion</button></div><a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></nav></div><div class="fluid-scroll-progress" aria-hidden="true"></div></header>'''
 
 
 def footer(mode='professional'):
@@ -182,7 +182,7 @@ def build():
     shared_css = (ROOT / 'assets/styles.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'assets/worlds.css').read_text(encoding='utf-8') + '\n'
     (ROOT / 'assets/site-bundle.css').write_text(shared_css, encoding='utf-8')
     (ROOT / 'assets/founder-bundle.css').write_text(shared_css + (ROOT / 'assets/founder.css').read_text(encoding='utf-8') + '\n', encoding='utf-8')
-    (ROOT / 'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#3152e6"/><text x="8" y="43" fill="#f6f5f0" font-family="Arial,sans-serif" font-size="34" font-weight="bold" letter-spacing="-4">SB</text><circle cx="54" cy="10" r="7" fill="#6282ef"/></svg>', encoding='utf-8')
+    (ROOT / 'assets/favicon.svg').write_bytes((ROOT / 'assets/urjaos-symbol.svg').read_bytes())
     ventures = (ROOT / 'templates/ventures.html').read_text(encoding='utf-8')
     engineering = (ROOT / 'templates/engineering.html').read_text(encoding='utf-8')
     fluid = {'UNIVERSE': (ROOT / 'templates/universe.html').read_text(), 'LAB': (ROOT / 'templates/lab.html').read_text(), 'PORTRAIT': '<img src="/assets/fluid-portrait.webp" width="1080" height="1440" alt="Sangam Baral wearing glasses and a checked blazer" fetchpriority="high">'}

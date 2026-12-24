@@ -39,7 +39,7 @@ class Page(HTMLParser):
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonical = attrs.get('href', '').startswith('https://sangambaral.com.np/')
         if tag == 'img':
-            if not attrs.get('alt') or not attrs.get('width') or not attrs.get('height'):
+            if ('alt' not in attrs or (not attrs['alt'] and attrs.get('aria-hidden') != 'true') or not attrs.get('width') or not attrs.get('height')):
                 errors.append(f'{self.path}: image lacks alternative text or dimensions')
         if tag == 'a' and attrs.get('target') == '_blank':
             if 'noopener' not in attrs.get('rel', ''):
@@ -184,3 +184,13 @@ for route in (ROOT / 'index.html', ROOT / 'professional/index.html'):
 assert 'class="fluid-focus-grid"' in (ROOT / 'index.html').read_text(encoding='utf-8')
 assert 'print-profile' in professional and 'window.print()' in (ROOT / 'assets/main.js').read_text(encoding='utf-8')
 print('PASS: portrait, portrait preload, structured identity metadata, focus links and print action.')
+
+# Verify exact upstream Git blob identities, not hand-drawn substitutes.
+import hashlib
+def blob_sha(path):
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+assert blob_sha(ROOT / 'assets/urjaos-symbol.svg') == 'b7c622e2b925056cbe8453bbe410deb794e14e02'
+assert blob_sha(ROOT / 'assets/urjaos-wordmark.svg') == '33bfd92f94e0f400bfb6ccb7c695f22ae8c4ae1f'
+assert (ROOT / 'assets/favicon.svg').read_bytes() == (ROOT / 'assets/urjaos-symbol.svg').read_bytes()
+print("PASS: canonical UrjaOS symbol, wordmark and favicon.")
