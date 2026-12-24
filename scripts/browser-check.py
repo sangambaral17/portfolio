@@ -51,9 +51,9 @@ try:
                     page.locator('#fluid-search-input').fill('gaming')
                     assert page.locator('.fluid-search-results li').count() == 1
                     page.keyboard.press('Escape')
-                    assert not page.locator('#fluid-search').is_visible()
+                    page.locator('#fluid-search').wait_for(state='hidden', timeout=3000)
                     page.emulate_media(reduced_motion='reduce')
-                    assert page.locator('html').get_attribute('data-motion') == 'minimal'
+                    page.wait_for_function("document.documentElement.dataset.motion === 'minimal'")
                     page.emulate_media(reduced_motion='no-preference')
                 if path.startswith('/projects/'):
                     page.locator('.fluid-reading').click()

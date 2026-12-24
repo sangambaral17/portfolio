@@ -115,6 +115,9 @@
   }
   $('[data-search-open]')?.addEventListener('click', openSearch);
   $('[data-search-close]')?.addEventListener('click', () => search.close());
+  search?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); search.close(); }
+  });
   search?.addEventListener('close', () => returnFocus?.focus());
   input?.addEventListener('input', draw);
   document.addEventListener('keydown', event => {

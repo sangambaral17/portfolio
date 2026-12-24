@@ -306,3 +306,5 @@ html[data-motion=minimal],html[data-motion=minimal] *,html[data-motion=minimal] 
 [hidden]{display:none!important}
 .engineering-showcase:not(:has(article:not([hidden]))),.selected-other:not(:has(article:not([hidden]))){display:none}
 body.fluid-home *,body.fluid-professional *,body.fluid-personal *,body.fluid-case *{animation-iteration-count:1!important}
+.fluid-search-dialog:not([open]){display:none!important}
+html:not(.js) [data-enhancement]{display:none!important}
