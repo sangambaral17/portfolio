@@ -45,6 +45,8 @@ try:
                     page.locator('.fluid-page-nav a[href="#focus"]').click()
                     page.wait_for_function("location.hash === '#focus' && Math.abs(document.querySelector('#focus').getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) < 5")
                     # A native wheel action remains responsive without a custom scroll engine.
+                    page.wait_for_timeout(450)  # allow native smooth anchor easing to finish
+                    page.mouse.move(width // 2, height // 2)  # wheel over the page, not the sticky header
                     before = page.evaluate("scrollY")
                     page.mouse.wheel(0, 360)
                     page.wait_for_function("y => scrollY > y + 80", arg=before)
