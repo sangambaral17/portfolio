@@ -39,7 +39,7 @@ class Page(HTMLParser):
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonical = attrs.get('href', '').startswith('https://sangambaral.com.np/')
         if tag == 'img':
-            if not attrs.get('alt') or not attrs.get('width') or not attrs.get('height'):
+            if ('alt' not in attrs or (not attrs['alt'] and attrs.get('aria-hidden') != 'true') or not attrs.get('width') or not attrs.get('height')):
                 errors.append(f'{self.path}: image lacks alternative text or dimensions')
         if tag == 'a' and attrs.get('target') == '_blank':
             if 'noopener' not in attrs.get('rel', ''):
@@ -62,7 +62,7 @@ for project in projects:
 assert (ROOT / 'CNAME').read_text().strip() == 'sangambaral.com.np', 'Custom domain changed'
 
 paths = [ROOT / 'index.html', ROOT / 'professional/index.html', ROOT / 'personal/index.html'] + sorted((ROOT / 'projects').glob('*.html'))
-assert len(paths) == 10, 'Expected three identity routes and seven stories'
+assert len(paths) == 11, 'Expected three identity routes, seven stories and legacy EMBER alias'
 pages = {}
 for path in paths:
     source = path.read_text(encoding='utf-8')
@@ -105,7 +105,7 @@ for svg in (ROOT / 'assets').glob('*.svg'):
     ET.parse(svg)
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 published = {item.text for item in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
-assert published == {'https://sangambaral.com.np/', 'https://sangambaral.com.np/professional/', 'https://sangambaral.com.np/personal/', 'https://sangambaral.com.np/projects/powerveyra.html', 'https://sangambaral.com.np/projects/walsong-fit.html'}, 'Sitemap must promote only the main routes and selected case studies'
+assert published == {'https://sangambaral.com.np/', 'https://sangambaral.com.np/professional/', 'https://sangambaral.com.np/personal/', 'https://sangambaral.com.np/projects/powerveyra.html', 'https://sangambaral.com.np/projects/ember.html', 'https://sangambaral.com.np/projects/nepalkhata.html', 'https://sangambaral.com.np/projects/abroadmitra.html'}, 'Sitemap must promote only the main routes and selected case studies'
 for path in (ROOT / 'index.html', ROOT / 'professional/index.html'):
     html = path.read_text(encoding='utf-8')
     for url in ('https://urjaos.com/', 'https://janata.urjaos.com/', 'https://stock.urjaos.com/', 'https://urjaos.com/atlas/', 'https://urjaos.com/electricity/', 'https://urjaos.com/solar/', 'https://urjaos.com/hydro/', 'https://urjaos.com/calculator/', 'https://urjaos.com/arena/3d/'):
@@ -114,11 +114,22 @@ for path in (ROOT / 'index.html', ROOT / 'professional/index.html'):
     assert 'assets/urjaos-wordmark.svg' in html
     assert 'https://alldata.urjaos.com/' in html
 for project in projects:
-    if project['id'] not in {'powerveyra', 'walsong-fit'}:
+    if project['id'] not in {'powerveyra', 'ember', 'abroadmitra', 'nepalkhata'}:
         archived = ROOT / 'projects' / f'{project["id"]}.html'
         assert 'content="noindex, follow"' in archived.read_text(encoding='utf-8')
         assert f'https://sangambaral.com.np/projects/{project["id"]}.html' not in published
-assert 'href="/projects/powerveyra.html"' in (ROOT / 'projects/walsong-fit.html').read_text(encoding='utf-8')
+assert 'href="/projects/abroadmitra.html"' in (ROOT / 'projects/ember.html').read_text(encoding='utf-8')
+legacy = (ROOT / 'projects/walsong-fit.html').read_text()
+assert 'href="https://sangambaral.com.np/projects/ember.html"' in legacy and 'content="noindex, follow"' in legacy
+for path in (ROOT / 'index.html', ROOT / 'professional/index.html'):
+    source = path.read_text()
+    assert 'EMBER Athletic Club' in source and 'Walsong Fit' not in source
+    assert 'https://ember.urjaos.com/' in source
+    assert 'https://github.com/sangambaral17/JanataOS' in source
+    assert 'https://github.com/sangambaral17/NepalKhata' in source
+    assert 'https://github.com/sangambaral17/AbroadMitra' in source
+    for private_repo in ('EMBER', 'SolarScope', 'HydroScope', 'PowerVeyra'):
+        assert f'https://github.com/sangambaral17/{private_repo}' not in source
 assert (ROOT / 'assets/social-card.png').read_bytes()[:8] == b'\x89PNG\r\n\x1a\n', 'Missing PNG social card'
 if errors:
     raise SystemExit('\n'.join(errors))
@@ -178,9 +189,19 @@ portrait = ROOT / 'assets/sangam-baral.webp'
 assert portrait.read_bytes()[:4] == b'RIFF' and portrait.read_bytes()[8:12] == b'WEBP'
 for route in (ROOT / 'index.html', ROOT / 'professional/index.html'):
     source = route.read_text(encoding='utf-8')
-    assert 'src="/assets/sangam-baral.webp"' in source
-    assert 'href="/assets/sangam-baral.webp" fetchpriority="high"' in source
+    assert 'src="/assets/fluid-portrait.webp"' in source
+    assert 'href="/assets/fluid-portrait.webp" fetchpriority="high"' in source
     assert '"image": "https://sangambaral.com.np/assets/sangam-baral.webp"' in source
-assert 'class="focus-grid"' in (ROOT / 'index.html').read_text(encoding='utf-8')
+assert 'class="fluid-focus-grid"' in (ROOT / 'index.html').read_text(encoding='utf-8')
 assert 'print-profile' in professional and 'window.print()' in (ROOT / 'assets/main.js').read_text(encoding='utf-8')
 print('PASS: portrait, portrait preload, structured identity metadata, focus links and print action.')
+
+# Verify exact upstream Git blob identities, not hand-drawn substitutes.
+import hashlib
+def blob_sha(path):
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+assert blob_sha(ROOT / 'assets/urjaos-symbol.svg') == 'b7c622e2b925056cbe8453bbe410deb794e14e02'
+assert blob_sha(ROOT / 'assets/urjaos-wordmark.svg') == '33bfd92f94e0f400bfb6ccb7c695f22ae8c4ae1f'
+assert (ROOT / 'assets/favicon.svg').read_bytes() == (ROOT / 'assets/urjaos-symbol.svg').read_bytes()
+print("PASS: canonical UrjaOS symbol, wordmark and favicon.")

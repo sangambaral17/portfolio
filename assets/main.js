@@ -6,14 +6,14 @@ const navigation = document.querySelector('.site-nav');
 const closeMenu = () => {
   if (!menuButton || !navigation) return;
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Open navigation');
+  menuButton.setAttribute('aria-label', 'Open menu navigation');
   navigation.classList.remove('is-open');
 };
 if (menuButton && navigation) {
   menuButton.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') !== 'true';
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuButton.setAttribute('aria-label', open ? 'Close menu navigation' : 'Open menu navigation');
     navigation.classList.toggle('is-open', open);
   });
   navigation.addEventListener('click', (event) => {
@@ -28,7 +28,7 @@ if (menuButton && navigation) {
   document.addEventListener('click', (event) => {
     if (!event.target.closest('.site-header')) closeMenu();
   });
-  window.matchMedia('(min-width: 601px)').addEventListener('change', closeMenu);
+  window.matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
 }
 
 const filterButtons = [...document.querySelectorAll('[data-filter]')];

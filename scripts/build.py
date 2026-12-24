@@ -5,7 +5,7 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://sangambaral.com.np'
-ASSET_VERSION = '20261115-worlds'
+ASSET_VERSION = 'fluid-release-4'
 PROJECTS = json.loads((ROOT / 'content/projects.json').read_text(encoding='utf-8'))['projects']
 STORIES = json.loads((ROOT / 'content/stories.json').read_text(encoding='utf-8'))
 PROFILE = json.loads((ROOT / 'content/profile.json').read_text(encoding='utf-8'))
@@ -22,29 +22,30 @@ LINKEDIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 def header(mode='professional'):
     routes = [('/', 'Overview', 'overview'), ('/#work', 'Ventures', 'ventures'), ('/professional/', 'Professional', 'professional'), ('/personal/', 'Personal', 'personal')]
     route_links = ''.join(f'<a class="route-link{" venture-nav" if key == "ventures" else ""}" href="{url}"' + (' aria-current="page"' if mode == key else '') + f'>{label}</a>' for url, label, key in routes)
-    return f'''<header class="site-header" id="top"><div class="wrap header-inner">
-<a class="brand" href="/" aria-label="Sangam Baral — home"><span class="brand-symbol" aria-hidden="true">SB</span><span>Sangam Baral<span class="sr-only"> — home</span></span></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span>MENU</span><span class="menu-icon" aria-hidden="true"></span></button>
-<nav class="site-nav" id="site-navigation" aria-label="Main navigation">{route_links}<div class="nav-social"><a href="{PROFILE['linkedin']}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">{LINKEDIN}</a><a href="{PROFILE['github']}" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">{GITHUB}</a></div><a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></nav></div></header>'''
+    return f'''<div id="top" aria-hidden="true"></div><header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="Sangam Baral — home"><span class="brand-symbol" aria-hidden="true"><img src="/assets/urjaos-symbol.svg" alt="" aria-hidden="true" width="80" height="80"></span><span>Sangam Baral<span class="sr-only"> — home</span></span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu navigation"><span>MENU</span><span class="menu-icon" aria-hidden="true"></span></button>
+<nav class="site-nav" id="site-navigation" aria-label="Main navigation">{route_links}<div class="fluid-tools" data-enhancement><button class="fluid-tool" type="button" data-search-open aria-label="Search website"><span class="fluid-tool-icon" aria-hidden="true">⌕</span> Search</button><button class="fluid-tool" type="button" data-motion-toggle aria-pressed="false" aria-label="Reduce website motion">Motion</button></div><a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></nav></div><div class="fluid-scroll-progress" aria-hidden="true"></div></header>'''
 
 
 def footer(mode='professional'):
     heading = "Let's build <em>what's next.</em>" if mode == 'professional' else "Good things <em>start here.</em>"
     introduction = "A role, a collaboration, or a problem worth solving. I'd love to hear about it." if mode != 'personal' else "A travel story, a game recommendation or a curious idea. Let's start a conversation."
-    return f'''<footer class="contact-section" id="contact"><div class="wrap"><div class="contact-top"><span class="eyebrow">HAVE SOMETHING IN MIND?</span><p>{introduction}</p></div><div class="contact-heading"><h2>{heading}</h2><a class="contact-arrow" href="mailto:{PROFILE['email']}" aria-label="Email Sangam Baral"><span aria-hidden="true">↗</span></a></div><div class="contact-actions"><div><div class="email-group"><a class="email-link" href="mailto:{PROFILE['email']}">{PROFILE['email']}</a><button class="copy-email" type="button" data-enhancement>Copy email <span aria-hidden="true">⧉</span></button></div><p class="copy-status" role="status" aria-live="polite"></p></div><div class="social-links"><a href="{PROFILE['linkedin']}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="{PROFILE['github']}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="share-page" data-enhancement>Copy page link <span aria-hidden="true">↗</span></button></div></div><p class="share-status mono" role="status" aria-live="polite"></p><div class="footer-bottom"><span class="mono">© 2026 SANGAM BARAL</span><div class="mono"><i class="status-dot" aria-hidden="true"></i> KATHMANDU, NEPAL <span data-local-time>UTC +05:45</span></div><a href="#top" class="mono">BACK TO TOP <span aria-hidden="true">↑</span></a></div></div></footer>'''
+    return f'''<footer class="contact-section" id="contact"><div class="wrap"><div class="contact-top"><span class="eyebrow">HAVE SOMETHING IN MIND?</span><p>{introduction}</p></div><div class="contact-heading"><h2>{heading}</h2><a class="contact-arrow" href="mailto:{PROFILE['email']}" aria-label="Email Sangam Baral"><span aria-hidden="true">↗</span></a></div><div class="contact-actions"><div><div class="email-group"><a class="email-link" href="mailto:{PROFILE['email']}">{PROFILE['email']}</a><button class="copy-email" type="button" data-enhancement>Copy email <span aria-hidden="true">⧉</span></button></div><p class="copy-status" role="status" aria-live="polite"></p></div><div class="social-links"><a href="{PROFILE['linkedin']}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="{PROFILE['github']}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="share-page" data-enhancement>Copy page link <span aria-hidden="true">↗</span></button></div></div><p class="share-status mono" role="status" aria-live="polite"></p><div class="footer-bottom"><span class="mono">© 2026 SANGAM BARAL</span><div class="mono"><i class="status-dot" aria-hidden="true"></i> KATHMANDU, NEPAL <span data-local-time>UTC +05:45</span></div><a href="#top" class="mono">BACK TO TOP <span aria-hidden="true">↑</span></a></div></div></footer><dialog class="fluid-search-dialog" id="fluid-search" aria-labelledby="search-heading"><div class="fluid-search-top"><h2 id="search-heading">Find your way.</h2><button type="button" class="fluid-tool" data-search-close aria-label="Close search">Close</button></div><label class="sr-only" for="fluid-search-input">Search pages and topics</label><input class="fluid-search-input" id="fluid-search-input" type="search" placeholder="Search projects, experience, interests…" autocomplete="off"><p class="fluid-search-status" role="status"></p><ul class="fluid-search-results"></ul></dialog>'''
 
 
 def head(title, description, path='/', social_image='social-card.png'):
     structured = {'@context': 'https://schema.org', '@type': 'Person', 'name': PROFILE['name'], 'jobTitle': PROFILE['role'], 'url': BASE + '/', 'sameAs': [PROFILE['linkedin'], PROFILE['github']]}
     if path in ('/', '/professional/'):
         structured['image'] = BASE + '/assets/sangam-baral.webp'
-    theme = '#f4eee5' if path == '/personal/' else '#f6f5f0'
+    theme = '#fafbff'
     stylesheet = 'founder-bundle.css' if path in ('/', '/professional/') else 'site-bundle.css'
     hero_asset = 'personal-hero.webp' if path == '/personal/' and (ROOT / 'assets/personal-hero.webp').is_file() else 'personal-landscape.jpg'
     if path in ('/', '/professional/'):
-        hero_asset = 'sangam-baral.webp'
+        hero_asset = 'fluid-portrait.webp'
     hero_preload = f'<link rel="preload" as="image" href="/assets/{hero_asset}" fetchpriority="high">' if path in ('/', '/professional/', '/personal/') else ''
     stylesheet_version = '20261224-portrait-layout' if stylesheet == 'founder-bundle.css' else '20261213-5'
+    personal_style = '<link rel="stylesheet" href="/assets/personal.css?v=fluid-1">' if path == '/personal/' else ''
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
@@ -53,11 +54,12 @@ def head(title, description, path='/', social_image='social-card.png'):
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="{BASE}{path}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="preload" as="font" href="/assets/fluid-sans.ttf" type="font/ttf" crossorigin>
 {hero_preload}
 <link rel="stylesheet" href="/assets/{stylesheet}?v={stylesheet_version}">
+{personal_style}
+<link rel="stylesheet" href="/assets/fluid.css?v={ASSET_VERSION}">
+<script src="/assets/fluid.js?v={ASSET_VERSION}" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sangam Baral">
 <meta property="og:title" content="{esc(title)}">
@@ -133,15 +135,16 @@ def make_covers():
     p += svg_text(500, 587, 'CONCEPT ILLUSTRATION · NO OPERATIONAL DATA', 8, '#586f87', 'text-anchor="middle" letter-spacing="1.2"')
     (assets / 'powerveyra.svg').write_text(svg_canvas(p, '#e2eafa'), encoding='utf-8')
 
-    f = '<circle cx="500" cy="325" r="222" fill="none" stroke="#bec9ae"/><circle cx="500" cy="325" r="266" fill="none" stroke="#cbd4bd" stroke-dasharray="2 8"/><g transform="rotate(-9 402 323)" filter="url(#shadow)"><rect x="298" y="99" width="214" height="428" rx="31" fill="#1b2d23"/><rect x="306" y="107" width="198" height="412" rx="25" fill="#f4f5eb"/><rect x="370" y="116" width="68" height="16" rx="8" fill="#1b2d23"/>'
-    f += svg_text(326, 162, 'W / WALSONG FIT', 9, '#254333', 'font-weight="bold"') + svg_text(326, 205, 'Your pace.', 28, '#1b2d23', 'font-weight="bold"') + svg_text(326, 236, 'Your progress.', 23, '#1b2d23')
-    f += '<rect x="324" y="260" width="162" height="108" rx="9" fill="#d4e4bd"/><path d="M348 317h18l8-27 15 49 12-35 9 13h50" fill="none" stroke="#365c37" stroke-width="2"/>' + svg_text(338, 353, 'ONE DAY AT A TIME', 8, '#365c37')
+    f = '<circle cx="500" cy="325" r="222" fill="none" stroke="#d6b39d"/><circle cx="500" cy="325" r="266" fill="none" stroke="#dcc8b9" stroke-dasharray="2 8"/><g transform="rotate(-9 402 323)" filter="url(#shadow)"><rect x="298" y="99" width="214" height="428" rx="31" fill="#25211f"/><rect x="306" y="107" width="198" height="412" rx="25" fill="#fff3e8"/><rect x="370" y="116" width="68" height="16" rx="8" fill="#25211f"/>'
+    f += svg_text(326, 162, 'EMBER ATHLETIC CLUB', 9, '#6b3621', 'font-weight="bold"') + svg_text(326, 205, 'Built to', 28, '#25211f', 'font-weight="bold"') + svg_text(326, 236, 'Become.', 23, '#25211f')
+    f += '<rect x="324" y="260" width="162" height="108" rx="9" fill="#f4ceb0"/><path d="M348 317h18l8-27 15 49 12-35 9 13h50" fill="none" stroke="#a14e24" stroke-width="2"/>' + svg_text(338, 353, 'ONE DAY AT A TIME', 8, '#a14e24')
     for y, label in [(399, 'Training'), (442, 'Nutrition'), (485, 'Recovery')]:
-        f += f'<path d="M327 {y+11}H484" stroke="#d3d9ca"/>' + svg_text(329, y, label, 11, '#254333') + svg_text(469, y, '+', 15, '#254333')
-    f += '</g><g transform="rotate(10 600 360)" filter="url(#shadow)"><rect x="518" y="218" width="202" height="280" rx="17" fill="#294635"/>' + svg_text(541, 255, 'SMALL STEPS.', 9, '#cce1bb', 'letter-spacing="1.3"') + svg_text(541, 285, 'Lasting habits.', 22, '#f2f5e8')
-    f += '<circle cx="619" cy="370" r="57" fill="none" stroke="#48624b" stroke-width="11"/><path d="M619 313a57 57 0 1 1-54 75" fill="none" stroke="#d2e9a9" stroke-width="11" stroke-linecap="round"/>' + svg_text(619, 377, 'MOVE', 13, '#f2f5e8', 'text-anchor="middle" letter-spacing="2"') + svg_text(542, 465, 'TRAIN / FUEL / RECOVER', 8, '#cce1bb', 'letter-spacing=".5"') + '</g>'
-    f += svg_text(500, 587, 'CONCEPT ILLUSTRATION · NOT PERSONAL HEALTH RECORDS', 8, '#52674b', 'text-anchor="middle" letter-spacing="1"')
-    (assets / 'walsong-fit.svg').write_text(svg_canvas(f, '#dfe7d1'), encoding='utf-8')
+        f += f'<path d="M327 {y+11}H484" stroke="#e4cebe"/>' + svg_text(329, y, label, 11, '#6b3621') + svg_text(469, y, '+', 15, '#6b3621')
+    f += '</g><g transform="rotate(10 600 360)" filter="url(#shadow)"><rect x="518" y="218" width="202" height="280" rx="17" fill="#402b22"/>' + svg_text(541, 255, 'SMALL STEPS.', 9, '#f5c49c', 'letter-spacing="1.3"') + svg_text(541, 285, 'Lasting habits.', 22, '#fff6ed')
+    f += '<circle cx="619" cy="370" r="57" fill="none" stroke="#79513b" stroke-width="11"/><path d="M619 313a57 57 0 1 1-54 75" fill="none" stroke="#ffbf86" stroke-width="11" stroke-linecap="round"/>' + svg_text(619, 377, 'MOVE', 13, '#fff6ed', 'text-anchor="middle" letter-spacing="2"') + svg_text(542, 465, 'TRAIN / FUEL / RECOVER', 8, '#f5c49c', 'letter-spacing=".5"') + '</g>'
+    f += svg_text(500, 587, 'CONCEPT ILLUSTRATION · NOT PERSONAL HEALTH RECORDS', 8, '#70482f', 'text-anchor="middle" letter-spacing="1"')
+    (assets / 'ember.svg').write_text(svg_canvas(f, '#f3e5d8'), encoding='utf-8')
+    (assets / 'walsong-fit.svg').write_bytes((assets / 'ember.svg').read_bytes())
 
     b = '<g stroke="#d6bea8" fill="none" opacity=".7">' + ''.join(f'<path d="M{x} 0V650M0 {x}H1000"/>' for x in range(0, 1001, 60)) + '</g><path d="M0 475Q180 275 330 400T650 290T1000 235V650H0Z" fill="#d8c5ad"/><path d="M0 565Q140 350 350 480T660 420T1000 330V650H0Z" fill="#bfbaa0"/>'
     b += '<g filter="url(#shadow)"><rect x="195" y="123" width="610" height="397" rx="8" fill="#f8f3e9"/><path d="M195 315L350 188l90 94 85-116 126 162 70-63 84 86v169H195Z" fill="#e7e4d3"/><path d="M195 396l120-74 103 53 147-83 95 114 145-64v178H195Z" fill="#c9d5bf"/><path d="M195 481l131-64 149 46 118-59 212 77v39H195Z" fill="#8ca48a"/>'
@@ -180,9 +183,11 @@ def build():
     shared_css = (ROOT / 'assets/styles.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'assets/worlds.css').read_text(encoding='utf-8') + '\n'
     (ROOT / 'assets/site-bundle.css').write_text(shared_css, encoding='utf-8')
     (ROOT / 'assets/founder-bundle.css').write_text(shared_css + (ROOT / 'assets/founder.css').read_text(encoding='utf-8') + '\n', encoding='utf-8')
-    (ROOT / 'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#18211e"/><text x="8" y="43" fill="#f6f5f0" font-family="Arial,sans-serif" font-size="34" font-weight="bold" letter-spacing="-4">SB</text><circle cx="54" cy="10" r="7" fill="#6282ef"/></svg>', encoding='utf-8')
+    (ROOT / 'assets/favicon.svg').write_bytes((ROOT / 'assets/urjaos-symbol.svg').read_bytes())
     ventures = (ROOT / 'templates/ventures.html').read_text(encoding='utf-8')
     engineering = (ROOT / 'templates/engineering.html').read_text(encoding='utf-8')
+    fluid = {'UNIVERSE': (ROOT / 'templates/universe.html').read_text(), 'LAB': (ROOT / 'templates/lab.html').read_text(), 'PORTRAIT': '<img src="/assets/fluid-portrait.webp" width="1080" height="1440" alt="Sangam Baral wearing glasses and a checked blazer" fetchpriority="high">'}
+    artwork = '<img src="/assets/fluid-art.webp" width="1200" height="800" alt="Original abstract study in cobalt glass, lavender metal and peach stone" loading="lazy" decoding="async">'
     featured = []
     more = []
     for index, p in enumerate(PROJECTS):
@@ -202,10 +207,10 @@ def build():
     practice_focus = ''.join(f'<li>{esc(point)}</li>' for point in practice['focus'])
     practice_html = f'''<article class="practice-card" id="consulting"><div><span class="founder-label">Independent practice / Ongoing</span><h3>{esc(practice['role'])}</h3><p class="practice-scope">{esc(practice['scope'])}</p><p>{esc(practice['description'])}</p><a class="founder-btn" href="mailto:{esc(PROFILE['email'])}?subject=Software%20consulting%20inquiry">Discuss a project ↗</a></div><div class="practice-focus"><span class="founder-label">Areas of practice</span><ul>{practice_focus}</ul></div></article>'''
     template = (ROOT / 'templates/professional.html').read_text(encoding='utf-8')
-    professional = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer', 'Explore Sangam Baral’s professional experience in software architecture, energy automation, product engineering, AI and independent ventures.', '/professional/', 'professional-social.png'), 'HEADER': header('professional'), 'FOOTER': footer('professional'), 'VENTURES': ventures, 'ENGINEERING': engineering, 'FEATURED': '\n'.join(featured), 'MORE': '\n'.join(more), 'EXPERIENCE': '\n'.join(experience), 'PRACTICE': practice_html})
+    professional = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer', 'Explore Sangam Baral’s professional experience in software architecture, energy automation, product engineering, AI and independent ventures.', '/professional/', 'professional-social.png'), 'HEADER': header('professional'), 'FOOTER': footer('professional'), 'VENTURES': ventures, 'ENGINEERING': engineering, 'FEATURED': '\n'.join(featured), 'MORE': '\n'.join(more), 'EXPERIENCE': '\n'.join(experience), 'PRACTICE': practice_html, **fluid})
     (ROOT / 'professional/index.html').write_text(professional, encoding='utf-8')
     template = (ROOT / 'templates/overview.html').read_text(encoding='utf-8')
-    overview = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer | Founder of UrjaOS', 'Sangam Baral, Software & Product Engineer and founder of UrjaOS, based in Kathmandu, Nepal. Explore energy engineering, UrjaOS AllData, citizen technology, financial research and selected professional work.'), 'HEADER': header('overview'), 'FOOTER': footer('overview'), 'VENTURES': ventures, 'ENGINEERING': engineering})
+    overview = render(template, {'HEAD': head('Sangam Baral — Software & Product Engineer | Founder of UrjaOS', 'Sangam Baral, Software & Product Engineer and founder of UrjaOS, based in Kathmandu, Nepal. Explore energy engineering, UrjaOS AllData, citizen technology, financial research and selected professional work.'), 'HEADER': header('overview'), 'FOOTER': footer('overview'), 'VENTURES': ventures, 'ENGINEERING': engineering, 'ARTWORK': artwork, **fluid})
     (ROOT / 'index.html').write_text(overview, encoding='utf-8')
     # Optional visual release: never reference an unpublished binary asset.
     personal_images = {}
@@ -222,18 +227,25 @@ def build():
     personal = render(template, {'HEAD': head('Sangam Baral — Life Outside the Code', 'The personal side of Sangam Baral: travel, video games, exploring AI and technology, and capturing the natural world through a lens.', '/personal/', 'personal-social.png'), 'HEADER': header('personal'), 'FOOTER': footer('personal'), **personal_images})
     (ROOT / 'personal/index.html').write_text(personal, encoding='utf-8')
     template = (ROOT / 'templates/project.html').read_text(encoding='utf-8')
+    featured_cases = [p for p in PROJECTS if p['id'] in {'powerveyra', 'ember', 'abroadmitra', 'nepalkhata'}]
     for i, p in enumerate(PROJECTS):
         s = STORIES[p['id']]
         source_action = f'<a class="button button-dark" href="{esc(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>' if p['sourceUrl'] else f'<a class="button button-dark" href="mailto:{PROFILE["email"]}?subject=Let%27s%20talk%20about%20{p["id"]}">Discuss this project <span aria-hidden="true">↗</span></a>'
+        if p.get('publicProductUrl'):
+            source_action = f'<a class="button button-dark" href="{esc(p["publicProductUrl"])}">Visit EMBER Athletic Club <span aria-hidden="true">↗</span></a>'
         values = {key.upper(): esc(value) for key, value in s.items() if isinstance(value, str)}
-        next_project = next(item for item in PROJECTS if item['id'] == 'powerveyra') if p['id'] == 'walsong-fit' else PROJECTS[(i+1) % len(PROJECTS)]
+        next_project = featured_cases[(featured_cases.index(p)+1) % len(featured_cases)] if p in featured_cases else featured_cases[0]
         values.update({'HEAD': head(f'{p["name"]} — Sangam Baral', p['summary'], f'/projects/{p["id"]}.html'), 'HEADER': header(), 'FOOTER': footer(), 'ID': p['id'], 'NAME': esc(p['name']), 'CATEGORY': esc(p['category']), 'STATUS': esc(p['status']), 'STACK': ' / '.join(esc(t) for t in p['stack']), 'SOURCE_ACTION': source_action, 'ILLUSTRATION_ALT': esc(f'Original concept illustration for {p["name"]}; no real customer or internal records.'), 'DETAILS': ''.join(f'<li>{esc(t)}</li>' for t in s['details']), 'NEXT_ID': next_project['id'], 'NEXT_NAME': esc(next_project['name'])})
         page = render(template, values)
-        if p['id'] not in {'powerveyra', 'walsong-fit'}:
+        if p['id'] not in {'powerveyra', 'ember', 'abroadmitra', 'nepalkhata'}:
             page = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"')
         (ROOT / f'projects/{p["id"]}.html').write_text(page, encoding='utf-8')
-    urls = [BASE + '/', BASE + '/professional/', BASE + '/personal/'] + [f'{BASE}/projects/{p["id"]}.html' for p in PROJECTS if p['id'] in {'powerveyra', 'walsong-fit'}]
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>2026-12-13</lastmod></url>' for url in urls) + '\n</urlset>\n'
+        if p['id'] == 'ember':
+            # Compatibility route, canonical points to /projects/ember.html.
+            legacy = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"')
+            (ROOT / 'projects/walsong-fit.html').write_text(legacy, encoding='utf-8')
+    urls = [BASE + '/', BASE + '/professional/', BASE + '/personal/'] + [f'{BASE}/projects/{p["id"]}.html' for p in PROJECTS if p['id'] in {'powerveyra', 'ember', 'abroadmitra', 'nepalkhata'}]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>{url}</loc><lastmod>2026-12-24</lastmod></url>' for url in urls) + '\n</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
     print(f'Built overview, professional and personal routes, {len(PROJECTS)} project pages and sitemap.')
 
