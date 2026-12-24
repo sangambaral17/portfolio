@@ -178,9 +178,9 @@ portrait = ROOT / 'assets/sangam-baral.webp'
 assert portrait.read_bytes()[:4] == b'RIFF' and portrait.read_bytes()[8:12] == b'WEBP'
 for route in (ROOT / 'index.html', ROOT / 'professional/index.html'):
     source = route.read_text(encoding='utf-8')
-    assert 'src="/assets/sangam-baral.webp"' in source
-    assert 'href="/assets/sangam-baral.webp" fetchpriority="high"' in source
+    assert 'src="/assets/fluid-portrait.webp"' in source
+    assert 'href="/assets/fluid-portrait.webp" fetchpriority="high"' in source
     assert '"image": "https://sangambaral.com.np/assets/sangam-baral.webp"' in source
-assert 'class="focus-grid"' in (ROOT / 'index.html').read_text(encoding='utf-8')
+assert 'class="fluid-focus-grid"' in (ROOT / 'index.html').read_text(encoding='utf-8')
 assert 'print-profile' in professional and 'window.print()' in (ROOT / 'assets/main.js').read_text(encoding='utf-8')
 print('PASS: portrait, portrait preload, structured identity metadata, focus links and print action.')

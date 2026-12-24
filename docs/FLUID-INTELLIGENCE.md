@@ -1,0 +1,29 @@
+# Fluid Intelligence — isolated review
+
+Design: bright porcelain, cobalt, violet, mint and peach; editorial identity, portrait, original visual study, ventures, selected engineering, ecosystem, career journey, illustrative lab, personal worlds, journal and contact. Existing 10 HTML routes and canonicals retained. Local DM Sans (OFL) and static assets; no paid API or backend. Original portrait retained, AI-assisted background/lighting refinement separately stored; founder should approve likeness before publication. Journal passages are proposed editorial copy, not evidence of published articles. Art is original generated conceptual art, not an actual installation.
+
+## Acceptance matrix
+| # | Gate | Evidence / status |
+|---|---|---|
+| 1 | Desktop composition | Review preview; 1440px CI screenshot |
+| 2 | Tablet composition | 768px CI screenshot |
+| 3 | Mobile composition | 320px and 390px CI screenshots |
+| 4 | Portrait and art | Original retained, optimized edit and original art integrated |
+| 5 | Typography, spacing, color | Local font, responsive design tokens; visual review required |
+| 6 | Overflow | Browser regression across 40 route/viewport combinations |
+| 7 | Hover, focus, press | Scoped CSS and accessible focus states |
+| 8 | Navigation/back | Existing routes and fragments checked statically; real-browser navigation |
+| 9 | Rapid interaction | No animation queue or continuous JS animation; manual review required |
+| 10 | Touch and keyboard | Native buttons, search Escape, 44px primary controls; browser regression |
+| 11 | Reduced motion | OS setting and persistent toggle; regression |
+| 12 | Readability and contrast | Contrast-oriented palette; Lighthouse and manual review |
+| 13 | Screen reader semantics | Landmarks, headings, labels, status regions; assistive-technology review pending |
+| 14 | No flashing or disruptive motion | No authored infinite animation; reduced motion cancels transitions |
+| 15 | Browser compatibility | Chromium CI; real Safari/Firefox verification pending |
+| 16 | Local links and routes | Static check passed for ten pages and 210 local references |
+| 17 | Performance | Individual asset budget static pass; Lighthouse job; field data unavailable |
+| 18 | Metadata / previews | Static canonical/person metadata, social-card dimensions retained |
+| 19 | Verified information and assets | Content JSON preserved, original photo preserved; approve new editorial wording |
+| 20 | Isolation and approval | Separate preview branch; no main merge or live domain change permitted |
+
+CI browser and Lighthouse results are evidence only after the workflow completes. This matrix does not claim visual or assistive technology checks that have not occurred.
